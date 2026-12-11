@@ -1,0 +1,51 @@
+[
+ {
+  "arxiv": "2508.02670",
+  "title": "atommovr: An open-source simulation framework for rearrangement in atomic arrays (Harle, Chen, Bao, Bernien; Quantum 10, 2177, 2026)",
+  "pdf": "2508.02670.pdf",
+  "txt": "2508.02670.txt",
+  "sha256": "9474558e3d47e1e68b13b3b85790cf8d78881f3e62363af5147505cb72b3c817"
+ },
+ {
+  "arxiv": "2210.10364",
+  "title": "Accelerating the assembly of defect-free atomic arrays with maximum parallelisms (Wang et al.; Tetris algorithm; Phys. Rev. Applied 19, 054032, 2023)",
+  "pdf": "2210.10364.pdf",
+  "txt": "2210.10364.txt",
+  "sha256": "c0833573bf552242850ab3f5e8b9810e0c8da8eeddd85defdd892f09e6740543"
+ },
+ {
+  "arxiv": "2209.08038",
+  "title": "Parallel assembly of arbitrary defect-free atom arrays with a multi-tweezer algorithm (Tian et al.; PSCA)",
+  "pdf": "2209.08038.pdf",
+  "txt": "2209.08038.txt",
+  "sha256": "f0002401a092c3e4afd9874443f828c98fd35f7dc597594322e206f4a35a03d0"
+ },
+ {
+  "arxiv": "2212.03047",
+  "title": "Parallel compression algorithm for fast preparation of defect-free atom arrays (Zhu, Long, Pu, Luo)",
+  "pdf": "2212.03047.pdf",
+  "txt": "2212.03047.txt",
+  "sha256": "59faf143376f54f6f2975f850efbce05c4e26a3cd97b3821daf56cbe29c5ba81"
+ },
+ {
+  "arxiv": "2511.16303",
+  "title": "ATLAS: Efficient atom rearrangement for defect-free neutral-atom quantum arrays under transport loss (Savola, Paler)",
+  "pdf": "2511.16303.pdf",
+  "txt": "2511.16303.txt",
+  "sha256": "6676379911daa6e91581efb7489cdd95f7def0cbb83bc770e437109811fddae1"
+ },
+ {
+  "arxiv": "2403.12021",
+  "title": "A tweezer array with 6100 highly coherent atomic qubits (Manetsch et al.)",
+  "pdf": "2403.12021.pdf",
+  "txt": "2403.12021.txt",
+  "sha256": "abd0eef3e6be178d68037230a4e8ec8b43e88c93881d5771377cc825ea78bb70"
+ },
+ {
+  "arxiv": "2608.12021",
+  "title": "Efficient assembly of a defect-free quantum register of 1024 neutral-atom qubits (Sturm et al.)",
+  "pdf": "2608.12021.pdf",
+  "txt": "2608.12021.txt",
+  "sha256": "0eeff1c86866fa5e4fad84a5d8d711547f233114537c654baa219882db75d859"
+ }
+]

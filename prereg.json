@@ -1,0 +1,13 @@
+{
+  "_comment": "Machine-readable pre-registration. Edit only through campaigns/freeze_prereg.py. Human-readable version: PREREG.md.",
+  "frozen": false,
+  "frozen_at": null,
+  "time_reduction_target": 0.30,
+  "time_reduction_target_status": "provisional (default before pilot)",
+  "fill_tolerance": 0.002,
+  "plan_time_ratio_max": 2.0,
+  "campaign_minutes": 60,
+  "campaigns_per_arm": 3,
+  "run_order": ["B1", "H1", "H2", "B2", "B3", "H3"],
+  "sealed_seed_commitment_sha256": null
+}

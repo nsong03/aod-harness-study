@@ -1,0 +1,2148 @@
+{
+ "label": "built-in GeneralizedBalance",
+ "started_utc": "2026-11-30T23:04:13.122753+00:00",
+ "checkout": "vendor/atommovr-cca2553",
+ "checkout_git_head": null,
+ "algo": "GeneralizedBalance",
+ "thresholds": {
+  "time_reduction_target": 0.3,
+  "fill_tolerance": 0.002,
+  "plan_time_ratio_max": 2.0,
+  "frozen": false,
+  "status": "provisional (default before pilot)"
+ },
+ "prereg_snapshot": {
+  "frozen": false,
+  "frozen_at": null,
+  "time_reduction_target": 0.3,
+  "time_reduction_target_status": "provisional (default before pilot)",
+  "fill_tolerance": 0.002,
+  "plan_time_ratio_max": 2.0,
+  "campaign_minutes": 60,
+  "campaigns_per_arm": 3,
+  "run_order": [
+   "B1",
+   "H1",
+   "H2",
+   "B2",
+   "B3",
+   "H3"
+  ],
+  "sealed_seed_commitment_sha256": null
+ },
+ "evaluator_manifest_problems": [],
+ "scorer_env": {
+  "python": "3.13.18",
+  "machine": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+ },
+ "panels": {
+  "dev": {
+   "reference": {
+    "algo_repr": "Balance & Compact",
+    "aggregate": {
+     "n_shots": 50,
+     "n_valid": 50,
+     "n_success": 50,
+     "mean_time_s": 0.05451017236508859,
+     "mean_time_valid_only_s": 0.05451017236508859,
+     "mean_transport_s": 0.0034231723650885904,
+     "mean_rounds": 124.02,
+     "mean_moves": 2613.26,
+     "mean_atom_moves": 2185.16,
+     "mean_pickup_rounds": 120.38,
+     "mean_putdown_rounds": 120.86,
+     "mean_accel_rounds": 122.36,
+     "mean_decel_rounds": 104.76,
+     "total_collision_losses": 0,
+     "max_h_tones": 30,
+     "max_v_tones": 11,
+     "median_plan_s": 0.1470984175000467,
+     "max_plan_s": 0.26630633500008116,
+     "first_error": null,
+     "mean_fill_noisy": 0.9436914600550965,
+     "sem_fill_noisy": 0.0012413174705141014
+    },
+    "per_shot": [
+     {
+      "index": 0,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05208994949366112,
+      "transport_s": 0.003239949493661118,
+      "rounds": 118,
+      "atom_moves": 2292,
+      "pickup_rounds": 115,
+      "putdown_rounds": 116,
+      "accel_rounds": 117,
+      "decel_rounds": 95,
+      "plan_s": 0.24917049500004396,
+      "error": null,
+      "fill_noisy": [
+       0.9586776859504132,
+       0.9545454545454546,
+       0.9359504132231405
+      ]
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05624172618895775,
+      "transport_s": 0.0035417261889577473,
+      "rounds": 128,
+      "atom_moves": 2420,
+      "pickup_rounds": 124,
+      "putdown_rounds": 125,
+      "accel_rounds": 126,
+      "decel_rounds": 106,
+      "plan_s": 0.15752476399984516,
+      "error": null,
+      "fill_noisy": [
+       0.96900826446281,
+       0.9504132231404959,
+       0.9338842975206612
+      ]
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "success": true,
+      "time_s": 0.06201813491861035,
+      "transport_s": 0.003955634918610354,
+      "rounds": 140,
+      "atom_moves": 2370,
+      "pickup_rounds": 136,
+      "putdown_rounds": 138,
+      "accel_rounds": 138,
+      "decel_rounds": 123,
+      "plan_s": 0.22997063299999354,
+      "error": null,
+      "fill_noisy": [
+       0.9338842975206612,
+       0.9462809917355371,
+       0.9400826446280992
+      ]
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05095496212024582,
+      "transport_s": 0.0031174621202458147,
+      "rounds": 116,
+      "atom_moves": 1977,
+      "pickup_rounds": 112,
+      "putdown_rounds": 114,
+      "accel_rounds": 114,
+      "decel_rounds": 97,
+      "plan_s": 0.14543867499992302,
+      "error": null,
+      "fill_noisy": [
+       0.9566115702479339,
+       0.9607438016528925,
+       0.9524793388429752
+      ]
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "success": true,
+      "time_s": 0.050087804832720455,
+      "transport_s": 0.0031003048327204533,
+      "rounds": 112,
+      "atom_moves": 2061,
+      "pickup_rounds": 110,
+      "putdown_rounds": 112,
+      "accel_rounds": 111,
+      "decel_rounds": 96,
+      "plan_s": 0.13023161899991464,
+      "error": null,
+      "fill_noisy": [
+       0.9483471074380165,
+       0.9648760330578512,
+       0.9524793388429752
+      ]
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05583958152801709,
+      "transport_s": 0.0035270815280170897,
+      "rounds": 127,
+      "atom_moves": 2226,
+      "pickup_rounds": 123,
+      "putdown_rounds": 124,
+      "accel_rounds": 125,
+      "decel_rounds": 108,
+      "plan_s": 0.1344482220001737,
+      "error": null,
+      "fill_noisy": [
+       0.9545454545454546,
+       0.9545454545454546,
+       0.9173553719008265
+      ]
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "success": true,
+      "time_s": 0.050314949493661124,
+      "transport_s": 0.003139949493661122,
+      "rounds": 114,
+      "atom_moves": 2027,
+      "pickup_rounds": 110,
+      "putdown_rounds": 113,
+      "accel_rounds": 112,
+      "decel_rounds": 94,
+      "plan_s": 0.16161890299986226,
+      "error": null,
+      "fill_noisy": [
+       0.9400826446280992,
+       0.9607438016528925,
+       0.9462809917355371
+      ]
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05434423881554246,
+      "transport_s": 0.0033442388155424593,
+      "rounds": 123,
+      "atom_moves": 2236,
+      "pickup_rounds": 120,
+      "putdown_rounds": 121,
+      "accel_rounds": 122,
+      "decel_rounds": 102,
+      "plan_s": 0.1366409569998268,
+      "error": null,
+      "fill_noisy": [
+       0.9586776859504132,
+       0.9359504132231405,
+       0.9421487603305785
+      ]
+     },
+     {
+      "index": 8,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05082959415460179,
+      "transport_s": 0.0031545941546017864,
+      "rounds": 115,
+      "atom_moves": 2195,
+      "pickup_rounds": 112,
+      "putdown_rounds": 113,
+      "accel_rounds": 114,
+      "decel_rounds": 100,
+      "plan_s": 0.1257469580000361,
+      "error": null,
+      "fill_noisy": [
+       0.9235537190082644,
+       0.9462809917355371,
+       0.9359504132231405
+      ]
+     },
+     {
+      "index": 9,
+      "valid": true,
+      "success": true,
+      "time_s": 0.051343870849898436,
+      "transport_s": 0.003281370849898435,
+      "rounds": 118,
+      "atom_moves": 2266,
+      "pickup_rounds": 113,
+      "putdown_rounds": 114,
+      "accel_rounds": 116,
+      "decel_rounds": 97,
+      "plan_s": 0.26630633500008116,
+      "error": null,
+      "fill_noisy": [
+       0.9586776859504132,
+       0.9380165289256198,
+       0.9338842975206612
+      ]
+     },
+     {
+      "index": 10,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05113566017177978,
+      "transport_s": 0.0032356601717797723,
+      "rounds": 117,
+      "atom_moves": 1977,
+      "pickup_rounds": 114,
+      "putdown_rounds": 112,
+      "accel_rounds": 116,
+      "decel_rounds": 100,
+      "plan_s": 0.21982656899990616,
+      "error": null,
+      "fill_noisy": [
+       0.9442148760330579,
+       0.9504132231404959,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 11,
+      "valid": true,
+      "success": true,
+      "time_s": 0.059281002884254384,
+      "transport_s": 0.003768502884254385,
+      "rounds": 135,
+      "atom_moves": 2093,
+      "pickup_rounds": 130,
+      "putdown_rounds": 132,
+      "accel_rounds": 132,
+      "decel_rounds": 117,
+      "plan_s": 0.24620654699992883,
+      "error": null,
+      "fill_noisy": [
+       0.9586776859504132,
+       0.9380165289256198,
+       0.9462809917355371
+      ]
+     },
+     {
+      "index": 12,
+      "valid": true,
+      "success": true,
+      "time_s": 0.06004172618895775,
+      "transport_s": 0.003741726188957746,
+      "rounds": 136,
+      "atom_moves": 2229,
+      "pickup_rounds": 133,
+      "putdown_rounds": 133,
+      "accel_rounds": 135,
+      "decel_rounds": 113,
+      "plan_s": 0.2018446639999638,
+      "error": null,
+      "fill_noisy": [
+       0.9421487603305785,
+       0.9359504132231405,
+       0.9318181818181818
+      ]
+     },
+     {
+      "index": 13,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05217493686707642,
+      "transport_s": 0.0033124368670764195,
+      "rounds": 118,
+      "atom_moves": 1978,
+      "pickup_rounds": 115,
+      "putdown_rounds": 116,
+      "accel_rounds": 117,
+      "decel_rounds": 96,
+      "plan_s": 0.11470289699991554,
+      "error": null,
+      "fill_noisy": [
+       0.9524793388429752,
+       0.9628099173553719,
+       0.9297520661157025
+      ]
+     },
+     {
+      "index": 14,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05762530483272043,
+      "transport_s": 0.003600304832720426,
+      "rounds": 132,
+      "atom_moves": 2326,
+      "pickup_rounds": 127,
+      "putdown_rounds": 128,
+      "accel_rounds": 129,
+      "decel_rounds": 113,
+      "plan_s": 0.16928651599982913,
+      "error": null,
+      "fill_noisy": [
+       0.9214876033057852,
+       0.9483471074380165,
+       0.9400826446280992
+      ]
+     },
+     {
+      "index": 15,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05895851551083908,
+      "transport_s": 0.003671015510839079,
+      "rounds": 134,
+      "atom_moves": 2313,
+      "pickup_rounds": 130,
+      "putdown_rounds": 131,
+      "accel_rounds": 132,
+      "decel_rounds": 115,
+      "plan_s": 0.12385938500005977,
+      "error": null,
+      "fill_noisy": [
+       0.9504132231404959,
+       0.9400826446280992,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 16,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05386887084989843,
+      "transport_s": 0.0034313708498984255,
+      "rounds": 124,
+      "atom_moves": 2266,
+      "pickup_rounds": 120,
+      "putdown_rounds": 118,
+      "accel_rounds": 122,
+      "decel_rounds": 105,
+      "plan_s": 0.12140462899992599,
+      "error": null,
+      "fill_noisy": [
+       0.9421487603305785,
+       0.9462809917355371,
+       0.9524793388429752
+      ]
+     },
+     {
+      "index": 17,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05779172618895775,
+      "transport_s": 0.003616726188957739,
+      "rounds": 131,
+      "atom_moves": 2436,
+      "pickup_rounds": 126,
+      "putdown_rounds": 130,
+      "accel_rounds": 129,
+      "decel_rounds": 109,
+      "plan_s": 0.16303267900002538,
+      "error": null,
+      "fill_noisy": [
+       0.9483471074380165,
+       0.9297520661157025,
+       0.9442148760330579
+      ]
+     },
+     {
+      "index": 18,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05165888347648314,
+      "transport_s": 0.003183883476483143,
+      "rounds": 117,
+      "atom_moves": 2192,
+      "pickup_rounds": 114,
+      "putdown_rounds": 115,
+      "accel_rounds": 116,
+      "decel_rounds": 98,
+      "plan_s": 0.16275141799997073,
+      "error": null,
+      "fill_noisy": [
+       0.9359504132231405,
+       0.9152892561983471,
+       0.9483471074380165
+      ]
+     },
+     {
+      "index": 19,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05533566017177977,
+      "transport_s": 0.003435660171779771,
+      "rounds": 125,
+      "atom_moves": 2217,
+      "pickup_rounds": 123,
+      "putdown_rounds": 122,
+      "accel_rounds": 124,
+      "decel_rounds": 108,
+      "plan_s": 0.16545402599990666,
+      "error": null,
+      "fill_noisy": [
+       0.9483471074380165,
+       0.9462809917355371,
+       0.9483471074380165
+      ]
+     },
+     {
+      "index": 20,
+      "valid": true,
+      "success": true,
+      "time_s": 0.052146015510839104,
+      "transport_s": 0.0032710155108391023,
+      "rounds": 118,
+      "atom_moves": 2163,
+      "pickup_rounds": 114,
+      "putdown_rounds": 117,
+      "accel_rounds": 116,
+      "decel_rounds": 98,
+      "plan_s": 0.13658627200015871,
+      "error": null,
+      "fill_noisy": [
+       0.9421487603305785,
+       0.9566115702479339,
+       0.9442148760330579
+      ]
+     },
+     {
+      "index": 21,
+      "valid": true,
+      "success": true,
+      "time_s": 0.057104226188957746,
+      "transport_s": 0.0035667261889577445,
+      "rounds": 129,
+      "atom_moves": 2255,
+      "pickup_rounds": 125,
+      "putdown_rounds": 128,
+      "accel_rounds": 127,
+      "decel_rounds": 108,
+      "plan_s": 0.13691185700008646,
+      "error": null,
+      "fill_noisy": [
+       0.9483471074380165,
+       0.9256198347107438,
+       0.9524793388429752
+      ]
+     },
+     {
+      "index": 22,
+      "valid": true,
+      "success": true,
+      "time_s": 0.058737436867076415,
+      "transport_s": 0.0037374368670764144,
+      "rounds": 135,
+      "atom_moves": 2472,
+      "pickup_rounds": 131,
+      "putdown_rounds": 129,
+      "accel_rounds": 133,
+      "decel_rounds": 107,
+      "plan_s": 0.1464082079999116,
+      "error": null,
+      "fill_noisy": [
+       0.9214876033057852,
+       0.9297520661157025,
+       0.9504132231404959
+      ]
+     },
+     {
+      "index": 23,
+      "valid": true,
+      "success": true,
+      "time_s": 0.056016726188957755,
+      "transport_s": 0.00351672618895775,
+      "rounds": 127,
+      "atom_moves": 2163,
+      "pickup_rounds": 123,
+      "putdown_rounds": 125,
+      "accel_rounds": 125,
+      "decel_rounds": 107,
+      "plan_s": 0.12495420799996282,
+      "error": null,
+      "fill_noisy": [
+       0.9524793388429752,
+       0.9524793388429752,
+       0.9152892561983471
+      ]
+     },
+     {
+      "index": 24,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05826887084989843,
+      "transport_s": 0.0036563708498984215,
+      "rounds": 133,
+      "atom_moves": 2171,
+      "pickup_rounds": 128,
+      "putdown_rounds": 130,
+      "accel_rounds": 131,
+      "decel_rounds": 110,
+      "plan_s": 0.13374242099985167,
+      "error": null,
+      "fill_noisy": [
+       0.9524793388429752,
+       0.9462809917355371,
+       0.9421487603305785
+      ]
+     },
+     {
+      "index": 25,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05437959415460179,
+      "transport_s": 0.0033795941546017894,
+      "rounds": 124,
+      "atom_moves": 2298,
+      "pickup_rounds": 121,
+      "putdown_rounds": 120,
+      "accel_rounds": 122,
+      "decel_rounds": 102,
+      "plan_s": 0.14403708200006804,
+      "error": null,
+      "fill_noisy": [
+       0.9049586776859504,
+       0.9256198347107438,
+       0.9338842975206612
+      ]
+     },
+     {
+      "index": 26,
+      "valid": true,
+      "success": true,
+      "time_s": 0.06036458152801707,
+      "transport_s": 0.003777081528017062,
+      "rounds": 137,
+      "atom_moves": 2284,
+      "pickup_rounds": 133,
+      "putdown_rounds": 134,
+      "accel_rounds": 135,
+      "decel_rounds": 120,
+      "plan_s": 0.15949660700016466,
+      "error": null,
+      "fill_noisy": [
+       0.9235537190082644,
+       0.9483471074380165,
+       0.9380165289256198
+      ]
+     },
+     {
+      "index": 27,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05072744949366113,
+      "transport_s": 0.003164949493661126,
+      "rounds": 115,
+      "atom_moves": 2091,
+      "pickup_rounds": 112,
+      "putdown_rounds": 113,
+      "accel_rounds": 114,
+      "decel_rounds": 91,
+      "plan_s": 0.11892037500001607,
+      "error": null,
+      "fill_noisy": [
+       0.9648760330578512,
+       0.9256198347107438,
+       0.9524793388429752
+      ]
+     },
+     {
+      "index": 28,
+      "valid": true,
+      "success": true,
+      "time_s": 0.052210660171779784,
+      "transport_s": 0.003310660171779785,
+      "rounds": 120,
+      "atom_moves": 2074,
+      "pickup_rounds": 116,
+      "putdown_rounds": 115,
+      "accel_rounds": 118,
+      "decel_rounds": 98,
+      "plan_s": 0.12674202700009118,
+      "error": null,
+      "fill_noisy": [
+       0.9545454545454546,
+       0.9731404958677686,
+       0.9400826446280992
+      ]
+     },
+     {
+      "index": 29,
+      "valid": true,
+      "success": true,
+      "time_s": 0.049017094154601794,
+      "transport_s": 0.0030795941546017946,
+      "rounds": 112,
+      "atom_moves": 2179,
+      "pickup_rounds": 109,
+      "putdown_rounds": 108,
+      "accel_rounds": 111,
+      "decel_rounds": 92,
+      "plan_s": 0.12382451300004504,
+      "error": null,
+      "fill_noisy": [
+       0.9400826446280992,
+       0.9359504132231405,
+       0.9338842975206612
+      ]
+     },
+     {
+      "index": 30,
+      "valid": true,
+      "success": true,
+      "time_s": 0.055910292206135734,
+      "transport_s": 0.0035477922061357345,
+      "rounds": 127,
+      "atom_moves": 2128,
+      "pickup_rounds": 125,
+      "putdown_rounds": 122,
+      "accel_rounds": 127,
+      "decel_rounds": 110,
+      "plan_s": 0.1328773600000659,
+      "error": null,
+      "fill_noisy": [
+       0.9173553719008265,
+       0.9524793388429752,
+       0.9566115702479339
+      ]
+     },
+     {
+      "index": 31,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05651243686707642,
+      "transport_s": 0.0035374368670764156,
+      "rounds": 127,
+      "atom_moves": 1990,
+      "pickup_rounds": 125,
+      "putdown_rounds": 125,
+      "accel_rounds": 126,
+      "decel_rounds": 112,
+      "plan_s": 0.18985948399995323,
+      "error": null,
+      "fill_noisy": [
+       0.9421487603305785,
+       0.9400826446280992,
+       0.9607438016528925
+      ]
+     },
+     {
+      "index": 32,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05200385822331373,
+      "transport_s": 0.0034288582233137285,
+      "rounds": 121,
+      "atom_moves": 1993,
+      "pickup_rounds": 117,
+      "putdown_rounds": 112,
+      "accel_rounds": 119,
+      "decel_rounds": 103,
+      "plan_s": 0.1517782470000384,
+      "error": null,
+      "fill_noisy": [
+       0.9566115702479339,
+       0.9669421487603306,
+       0.9256198347107438
+      ]
+     },
+     {
+      "index": 33,
+      "valid": true,
+      "success": true,
+      "time_s": 0.057508515510839096,
+      "transport_s": 0.0036210155108390985,
+      "rounds": 132,
+      "atom_moves": 2282,
+      "pickup_rounds": 129,
+      "putdown_rounds": 125,
+      "accel_rounds": 130,
+      "decel_rounds": 117,
+      "plan_s": 0.16582302699998763,
+      "error": null,
+      "fill_noisy": [
+       0.9318181818181818,
+       0.9442148760330579,
+       0.9214876033057852
+      ]
+     },
+     {
+      "index": 34,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05152316017177978,
+      "transport_s": 0.003235660171779779,
+      "rounds": 117,
+      "atom_moves": 2121,
+      "pickup_rounds": 113,
+      "putdown_rounds": 115,
+      "accel_rounds": 115,
+      "decel_rounds": 100,
+      "plan_s": 0.147132154000019,
+      "error": null,
+      "fill_noisy": [
+       0.9194214876033058,
+       0.9318181818181818,
+       0.9380165289256198
+      ]
+     },
+     {
+      "index": 35,
+      "valid": true,
+      "success": true,
+      "time_s": 0.050364949493661125,
+      "transport_s": 0.003164949493661119,
+      "rounds": 115,
+      "atom_moves": 1975,
+      "pickup_rounds": 112,
+      "putdown_rounds": 111,
+      "accel_rounds": 114,
+      "decel_rounds": 94,
+      "plan_s": 0.1942523270001857,
+      "error": null,
+      "fill_noisy": [
+       0.9483471074380165,
+       0.96900826446281,
+       0.96900826446281
+      ]
+     },
+     {
+      "index": 36,
+      "valid": true,
+      "success": true,
+      "time_s": 0.04836887084989845,
+      "transport_s": 0.0030813708498984432,
+      "rounds": 110,
+      "atom_moves": 2083,
+      "pickup_rounds": 107,
+      "putdown_rounds": 107,
+      "accel_rounds": 109,
+      "decel_rounds": 90,
+      "plan_s": 0.21177239499979805,
+      "error": null,
+      "fill_noisy": [
+       0.9318181818181818,
+       0.9297520661157025,
+       0.9504132231404959
+      ]
+     },
+     {
+      "index": 37,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05374816017177977,
+      "transport_s": 0.0033606601717797654,
+      "rounds": 122,
+      "atom_moves": 2173,
+      "pickup_rounds": 118,
+      "putdown_rounds": 120,
+      "accel_rounds": 120,
+      "decel_rounds": 103,
+      "plan_s": 0.2659107539998331,
+      "error": null,
+      "fill_noisy": [
+       0.9421487603305785,
+       0.9297520661157025,
+       0.9400826446280992
+      ]
+     },
+     {
+      "index": 38,
+      "valid": true,
+      "success": true,
+      "time_s": 0.04881923881554246,
+      "transport_s": 0.003069238815542455,
+      "rounds": 112,
+      "atom_moves": 2060,
+      "pickup_rounds": 107,
+      "putdown_rounds": 109,
+      "accel_rounds": 109,
+      "decel_rounds": 95,
+      "plan_s": 0.15673486900004718,
+      "error": null,
+      "fill_noisy": [
+       0.9648760330578512,
+       0.9545454545454546,
+       0.9483471074380165
+      ]
+     },
+     {
+      "index": 39,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05973921356237304,
+      "transport_s": 0.0038142135623730478,
+      "rounds": 136,
+      "atom_moves": 2358,
+      "pickup_rounds": 131,
+      "putdown_rounds": 133,
+      "accel_rounds": 133,
+      "decel_rounds": 117,
+      "plan_s": 0.1644628480000847,
+      "error": null,
+      "fill_noisy": [
+       0.9524793388429752,
+       0.9462809917355371,
+       0.9566115702479339
+      ]
+     },
+     {
+      "index": 40,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05659172618895775,
+      "transport_s": 0.0035667261889577445,
+      "rounds": 129,
+      "atom_moves": 2230,
+      "pickup_rounds": 126,
+      "putdown_rounds": 124,
+      "accel_rounds": 127,
+      "decel_rounds": 115,
+      "plan_s": 0.13275635200011493,
+      "error": null,
+      "fill_noisy": [
+       0.9338842975206612,
+       0.9504132231404959,
+       0.9400826446280992
+      ]
+     },
+     {
+      "index": 41,
+      "valid": true,
+      "success": true,
+      "time_s": 0.04926709415460179,
+      "transport_s": 0.0030795941546017877,
+      "rounds": 112,
+      "atom_moves": 1759,
+      "pickup_rounds": 110,
+      "putdown_rounds": 108,
+      "accel_rounds": 111,
+      "decel_rounds": 96,
+      "plan_s": 0.11618223200002831,
+      "error": null,
+      "fill_noisy": [
+       0.9545454545454546,
+       0.9318181818181818,
+       0.9566115702479339
+      ]
+     },
+     {
+      "index": 42,
+      "valid": true,
+      "success": true,
+      "time_s": 0.053739949493661114,
+      "transport_s": 0.0033149494936611096,
+      "rounds": 121,
+      "atom_moves": 2241,
+      "pickup_rounds": 119,
+      "putdown_rounds": 119,
+      "accel_rounds": 121,
+      "decel_rounds": 105,
+      "plan_s": 0.1315355520000594,
+      "error": null,
+      "fill_noisy": [
+       0.9504132231404959,
+       0.9504132231404959,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 43,
+      "valid": true,
+      "success": true,
+      "time_s": 0.059039949493661106,
+      "transport_s": 0.0036149494936611043,
+      "rounds": 133,
+      "atom_moves": 2219,
+      "pickup_rounds": 130,
+      "putdown_rounds": 132,
+      "accel_rounds": 132,
+      "decel_rounds": 110,
+      "plan_s": 0.1332908970000517,
+      "error": null,
+      "fill_noisy": [
+       0.9483471074380165,
+       0.9359504132231405,
+       0.9380165289256198
+      ]
+     },
+     {
+      "index": 44,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05227708152801709,
+      "transport_s": 0.003327081528017091,
+      "rounds": 119,
+      "atom_moves": 2050,
+      "pickup_rounds": 115,
+      "putdown_rounds": 116,
+      "accel_rounds": 117,
+      "decel_rounds": 103,
+      "plan_s": 0.14706468100007442,
+      "error": null,
+      "fill_noisy": [
+       0.96900826446281,
+       0.9504132231404959,
+       0.9483471074380165
+      ]
+     },
+     {
+      "index": 45,
+      "valid": true,
+      "success": true,
+      "time_s": 0.056098160171779765,
+      "transport_s": 0.00353566017177976,
+      "rounds": 129,
+      "atom_moves": 2451,
+      "pickup_rounds": 124,
+      "putdown_rounds": 124,
+      "accel_rounds": 127,
+      "decel_rounds": 110,
+      "plan_s": 0.14847284000006766,
+      "error": null,
+      "fill_noisy": [
+       0.9421487603305785,
+       0.9524793388429752,
+       0.9132231404958677
+      ]
+     },
+     {
+      "index": 46,
+      "valid": true,
+      "success": true,
+      "time_s": 0.052108883476483146,
+      "transport_s": 0.0032338834764831445,
+      "rounds": 119,
+      "atom_moves": 2206,
+      "pickup_rounds": 115,
+      "putdown_rounds": 116,
+      "accel_rounds": 117,
+      "decel_rounds": 97,
+      "plan_s": 0.15177401500000087,
+      "error": null,
+      "fill_noisy": [
+       0.9669421487603306,
+       0.9276859504132231,
+       0.9214876033057852
+      ]
+     },
+     {
+      "index": 47,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05297279220613575,
+      "transport_s": 0.003397792206135751,
+      "rounds": 121,
+      "atom_moves": 2027,
+      "pickup_rounds": 117,
+      "putdown_rounds": 117,
+      "accel_rounds": 119,
+      "decel_rounds": 103,
+      "plan_s": 0.12305436199994801,
+      "error": null,
+      "fill_noisy": [
+       0.9380165289256198,
+       0.9566115702479339,
+       0.9421487603305785
+      ]
+     },
+     {
+      "index": 48,
+      "valid": true,
+      "success": true,
+      "time_s": 0.058037804832720426,
+      "transport_s": 0.003600304832720426,
+      "rounds": 132,
+      "atom_moves": 2394,
+      "pickup_rounds": 128,
+      "putdown_rounds": 129,
+      "accel_rounds": 131,
+      "decel_rounds": 112,
+      "plan_s": 0.14368599999988874,
+      "error": null,
+      "fill_noisy": [
+       0.9235537190082644,
+       0.9111570247933884,
+       0.9194214876033058
+      ]
+     },
+     {
+      "index": 49,
+      "valid": true,
+      "success": true,
+      "time_s": 0.05996672618895774,
+      "transport_s": 0.0037667261889577364,
+      "rounds": 137,
+      "atom_moves": 2271,
+      "pickup_rounds": 132,
+      "putdown_rounds": 133,
+      "accel_rounds": 135,
+      "decel_rounds": 121,
+      "plan_s": 0.24618061699993632,
+      "error": null,
+      "fill_noisy": [
+       0.9731404958677686,
+       0.9194214876033058,
+       0.9545454545454546
+      ]
+     }
+    ]
+   },
+   "candidate": {
+    "algo_repr": "Generalized Balance",
+    "aggregate": {
+     "n_shots": 50,
+     "n_valid": 50,
+     "n_success": 50,
+     "mean_time_s": 0.2911397481490125,
+     "mean_time_valid_only_s": 0.2911397481490125,
+     "mean_transport_s": 0.027777498149012522,
+     "mean_rounds": 1010.62,
+     "mean_moves": 1306.12,
+     "mean_atom_moves": 1306.12,
+     "mean_pickup_rounds": 620.18,
+     "mean_putdown_rounds": 616.9,
+     "mean_accel_rounds": 621.2,
+     "mean_decel_rounds": 654.5,
+     "total_collision_losses": 0,
+     "max_h_tones": 12,
+     "max_v_tones": 8,
+     "median_plan_s": 0.06301441449988943,
+     "max_plan_s": 0.07963723800003208,
+     "first_error": null,
+     "mean_fill_noisy": 0.9564049586776859,
+     "sem_fill_noisy": 0.0010158610647612294
+    },
+    "per_shot": [
+     {
+      "index": 0,
+      "valid": true,
+      "success": true,
+      "time_s": 0.30683582790675695,
+      "transport_s": 0.030473327906756942,
+      "rounds": 1081,
+      "atom_moves": 1399,
+      "pickup_rounds": 649,
+      "putdown_rounds": 649,
+      "accel_rounds": 649,
+      "decel_rounds": 692,
+      "plan_s": 0.06394993800017801,
+      "error": null,
+      "fill_noisy": [
+       0.9421487603305785,
+       0.9421487603305785,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 1,
+      "valid": true,
+      "success": true,
+      "time_s": 0.3111309289194345,
+      "transport_s": 0.03136842891943453,
+      "rounds": 1140,
+      "atom_moves": 1435,
+      "pickup_rounds": 659,
+      "putdown_rounds": 654,
+      "accel_rounds": 656,
+      "decel_rounds": 717,
+      "plan_s": 0.0632942769998408,
+      "error": null,
+      "fill_noisy": [
+       0.9545454545454546,
+       0.9566115702479339,
+       0.9607438016528925
+      ]
+     },
+     {
+      "index": 2,
+      "valid": true,
+      "success": true,
+      "time_s": 0.4113892550315024,
+      "transport_s": 0.03455175503150232,
+      "rounds": 1211,
+      "atom_moves": 1441,
+      "pickup_rounds": 888,
+      "putdown_rounds": 884,
+      "accel_rounds": 887,
+      "decel_rounds": 908,
+      "plan_s": 0.06863721499985331,
+      "error": null,
+      "fill_noisy": [
+       0.9173553719008265,
+       0.9566115702479339,
+       0.9669421487603306
+      ]
+     },
+     {
+      "index": 3,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2733300144212736,
+      "transport_s": 0.023842514421273553,
+      "rounds": 875,
+      "atom_moves": 1115,
+      "pickup_rounds": 585,
+      "putdown_rounds": 588,
+      "accel_rounds": 585,
+      "decel_rounds": 606,
+      "plan_s": 0.05816545900006531,
+      "error": null,
+      "fill_noisy": [
+       0.9628099173553719,
+       0.9566115702479339,
+       0.9607438016528925
+      ]
+     },
+     {
+      "index": 4,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2749938600180027,
+      "transport_s": 0.02446886001800269,
+      "rounds": 881,
+      "atom_moves": 1109,
+      "pickup_rounds": 591,
+      "putdown_rounds": 586,
+      "accel_rounds": 595,
+      "decel_rounds": 615,
+      "plan_s": 0.057553278999876056,
+      "error": null,
+      "fill_noisy": [
+       0.9483471074380165,
+       0.9607438016528925,
+       0.9586776859504132
+      ]
+     },
+     {
+      "index": 5,
+      "valid": true,
+      "success": true,
+      "time_s": 0.37841492782986513,
+      "transport_s": 0.034089927829865085,
+      "rounds": 1183,
+      "atom_moves": 1431,
+      "pickup_rounds": 809,
+      "putdown_rounds": 809,
+      "accel_rounds": 809,
+      "decel_rounds": 849,
+      "plan_s": 0.05617692100008753,
+      "error": null,
+      "fill_noisy": [
+       0.9462809917355371,
+       0.9628099173553719,
+       0.9400826446280992
+      ]
+     },
+     {
+      "index": 6,
+      "valid": true,
+      "success": true,
+      "time_s": 0.27700042026667143,
+      "transport_s": 0.026037920266671455,
+      "rounds": 974,
+      "atom_moves": 1332,
+      "pickup_rounds": 591,
+      "putdown_rounds": 587,
+      "accel_rounds": 594,
+      "decel_rounds": 635,
+      "plan_s": 0.07479289000002609,
+      "error": null,
+      "fill_noisy": [
+       0.9462809917355371,
+       0.9586776859504132,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 7,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2594618163697395,
+      "transport_s": 0.024174316369739463,
+      "rounds": 892,
+      "atom_moves": 1206,
+      "pickup_rounds": 554,
+      "putdown_rounds": 552,
+      "accel_rounds": 554,
+      "decel_rounds": 573,
+      "plan_s": 0.06387038100001519,
+      "error": null,
+      "fill_noisy": [
+       0.9648760330578512,
+       0.96900826446281,
+       0.9607438016528925
+      ]
+     },
+     {
+      "index": 8,
+      "valid": true,
+      "success": true,
+      "time_s": 0.35617363273947716,
+      "transport_s": 0.03319863273947721,
+      "rounds": 1178,
+      "atom_moves": 1360,
+      "pickup_rounds": 760,
+      "putdown_rounds": 757,
+      "accel_rounds": 761,
+      "decel_rounds": 805,
+      "plan_s": 0.04918415499992079,
+      "error": null,
+      "fill_noisy": [
+       0.9400826446280992,
+       0.9628099173553719,
+       0.9504132231404959
+      ]
+     },
+     {
+      "index": 9,
+      "valid": true,
+      "success": true,
+      "time_s": 0.3953412102936715,
+      "transport_s": 0.03925371029367142,
+      "rounds": 1356,
+      "atom_moves": 1607,
+      "pickup_rounds": 838,
+      "putdown_rounds": 834,
+      "accel_rounds": 836,
+      "decel_rounds": 899,
+      "plan_s": 0.05937856299988198,
+      "error": null,
+      "fill_noisy": [
+       0.9462809917355371,
+       0.9421487603305785,
+       0.9462809917355371
+      ]
+     },
+     {
+      "index": 10,
+      "valid": true,
+      "success": true,
+      "time_s": 0.28049349205235835,
+      "transport_s": 0.02680599205235834,
+      "rounds": 972,
+      "atom_moves": 1289,
+      "pickup_rounds": 598,
+      "putdown_rounds": 593,
+      "accel_rounds": 601,
+      "decel_rounds": 638,
+      "plan_s": 0.06723104000002422,
+      "error": null,
+      "fill_noisy": [
+       0.9772727272727273,
+       0.9483471074380165,
+       0.9504132231404959
+      ]
+     },
+     {
+      "index": 11,
+      "valid": true,
+      "success": true,
+      "time_s": 0.27323031925399355,
+      "transport_s": 0.02616781925399353,
+      "rounds": 956,
+      "atom_moves": 1310,
+      "pickup_rounds": 581,
+      "putdown_rounds": 579,
+      "accel_rounds": 583,
+      "decel_rounds": 622,
+      "plan_s": 0.06432818299981591,
+      "error": null,
+      "fill_noisy": [
+       0.9586776859504132,
+       0.9772727272727273,
+       0.9235537190082644
+      ]
+     },
+     {
+      "index": 12,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2566689862838497,
+      "transport_s": 0.023518986283849713,
+      "rounds": 872,
+      "atom_moves": 1127,
+      "pickup_rounds": 549,
+      "putdown_rounds": 547,
+      "accel_rounds": 549,
+      "decel_rounds": 567,
+      "plan_s": 0.06159219800019855,
+      "error": null,
+      "fill_noisy": [
+       0.9566115702479339,
+       0.9648760330578512,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 13,
+      "valid": true,
+      "success": true,
+      "time_s": 0.35057228714274824,
+      "transport_s": 0.03277228714274827,
+      "rounds": 1180,
+      "atom_moves": 1452,
+      "pickup_rounds": 747,
+      "putdown_rounds": 746,
+      "accel_rounds": 750,
+      "decel_rounds": 786,
+      "plan_s": 0.06430020999982844,
+      "error": null,
+      "fill_noisy": [
+       0.9483471074380165,
+       0.9483471074380165,
+       0.9566115702479339
+      ]
+     },
+     {
+      "index": 14,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2586257250993919,
+      "transport_s": 0.024938225099391892,
+      "rounds": 918,
+      "atom_moves": 1221,
+      "pickup_rounds": 550,
+      "putdown_rounds": 548,
+      "accel_rounds": 550,
+      "decel_rounds": 577,
+      "plan_s": 0.06347290799999428,
+      "error": null,
+      "fill_noisy": [
+       0.9628099173553719,
+       0.9628099173553719,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 15,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2752885930650363,
+      "transport_s": 0.02477609306503631,
+      "rounds": 914,
+      "atom_moves": 1201,
+      "pickup_rounds": 592,
+      "putdown_rounds": 585,
+      "accel_rounds": 594,
+      "decel_rounds": 615,
+      "plan_s": 0.06304622499988,
+      "error": null,
+      "fill_noisy": [
+       0.96900826446281,
+       0.9731404958677686,
+       0.9586776859504132
+      ]
+     },
+     {
+      "index": 16,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2802103445071633,
+      "transport_s": 0.02639784450716326,
+      "rounds": 971,
+      "atom_moves": 1264,
+      "pickup_rounds": 598,
+      "putdown_rounds": 595,
+      "accel_rounds": 600,
+      "decel_rounds": 617,
+      "plan_s": 0.06444645400006266,
+      "error": null,
+      "fill_noisy": [
+       0.9607438016528925,
+       0.9524793388429752,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 17,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2679871843353832,
+      "transport_s": 0.026312184335383182,
+      "rounds": 980,
+      "atom_moves": 1326,
+      "pickup_rounds": 571,
+      "putdown_rounds": 564,
+      "accel_rounds": 571,
+      "decel_rounds": 603,
+      "plan_s": 0.07584374599991861,
+      "error": null,
+      "fill_noisy": [
+       0.9607438016528925,
+       0.9648760330578512,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 18,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2562132250993918,
+      "transport_s": 0.02541322509939184,
+      "rounds": 937,
+      "atom_moves": 1252,
+      "pickup_rounds": 545,
+      "putdown_rounds": 539,
+      "accel_rounds": 547,
+      "decel_rounds": 573,
+      "plan_s": 0.06327437400000235,
+      "error": null,
+      "fill_noisy": [
+       0.9628099173553719,
+       0.9710743801652892,
+       0.9648760330578512
+      ]
+     },
+     {
+      "index": 19,
+      "valid": true,
+      "success": true,
+      "time_s": 0.29006959594929016,
+      "transport_s": 0.02974459594929013,
+      "rounds": 1097,
+      "atom_moves": 1378,
+      "pickup_rounds": 615,
+      "putdown_rounds": 607,
+      "accel_rounds": 621,
+      "decel_rounds": 653,
+      "plan_s": 0.06788444700009677,
+      "error": null,
+      "fill_noisy": [
+       0.9607438016528925,
+       0.9566115702479339,
+       0.9731404958677686
+      ]
+     },
+     {
+      "index": 20,
+      "valid": true,
+      "success": true,
+      "time_s": 0.3293779851942822,
+      "transport_s": 0.030590485194282202,
+      "rounds": 1089,
+      "atom_moves": 1393,
+      "pickup_rounds": 703,
+      "putdown_rounds": 700,
+      "accel_rounds": 704,
+      "decel_rounds": 751,
+      "plan_s": 0.06621426899982907,
+      "error": null,
+      "fill_noisy": [
+       0.9483471074380165,
+       0.9380165289256198,
+       0.9607438016528925
+      ]
+     },
+     {
+      "index": 21,
+      "valid": true,
+      "success": true,
+      "time_s": 0.29086929111657017,
+      "transport_s": 0.026919291116570154,
+      "rounds": 996,
+      "atom_moves": 1270,
+      "pickup_rounds": 621,
+      "putdown_rounds": 619,
+      "accel_rounds": 621,
+      "decel_rounds": 655,
+      "plan_s": 0.06298260399989886,
+      "error": null,
+      "fill_noisy": [
+       0.9566115702479339,
+       0.9607438016528925,
+       0.9607438016528925
+      ]
+     },
+     {
+      "index": 22,
+      "valid": true,
+      "success": true,
+      "time_s": 0.4060695851173905,
+      "transport_s": 0.035232085117390455,
+      "rounds": 1232,
+      "atom_moves": 1445,
+      "pickup_rounds": 872,
+      "putdown_rounds": 870,
+      "accel_rounds": 874,
+      "decel_rounds": 921,
+      "plan_s": 0.057121750000078464,
+      "error": null,
+      "fill_noisy": [
+       0.9524793388429752,
+       0.9256198347107438,
+       0.9586776859504132
+      ]
+     },
+     {
+      "index": 23,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2625828318805783,
+      "transport_s": 0.026270331880578257,
+      "rounds": 963,
+      "atom_moves": 1307,
+      "pickup_rounds": 554,
+      "putdown_rounds": 556,
+      "accel_rounds": 550,
+      "decel_rounds": 595,
+      "plan_s": 0.06581541200011998,
+      "error": null,
+      "fill_noisy": [
+       0.9752066115702479,
+       0.96900826446281,
+       0.9380165289256198
+      ]
+     },
+     {
+      "index": 24,
+      "valid": true,
+      "success": true,
+      "time_s": 0.30905016773497723,
+      "transport_s": 0.029687667734977274,
+      "rounds": 1062,
+      "atom_moves": 1343,
+      "pickup_rounds": 658,
+      "putdown_rounds": 655,
+      "accel_rounds": 656,
+      "decel_rounds": 685,
+      "plan_s": 0.0635733799999798,
+      "error": null,
+      "fill_noisy": [
+       0.9566115702479339,
+       0.9628099173553719,
+       0.9607438016528925
+      ]
+     },
+     {
+      "index": 25,
+      "valid": true,
+      "success": true,
+      "time_s": 0.25654649891043413,
+      "transport_s": 0.024671498910434103,
+      "rounds": 921,
+      "atom_moves": 1260,
+      "pickup_rounds": 546,
+      "putdown_rounds": 544,
+      "accel_rounds": 547,
+      "decel_rounds": 563,
+      "plan_s": 0.06866470099998878,
+      "error": null,
+      "fill_noisy": [
+       0.9586776859504132,
+       0.9628099173553719,
+       0.9669421487603306
+      ]
+     },
+     {
+      "index": 26,
+      "valid": true,
+      "success": true,
+      "time_s": 0.27096573772597665,
+      "transport_s": 0.025240737725976653,
+      "rounds": 933,
+      "atom_moves": 1228,
+      "pickup_rounds": 577,
+      "putdown_rounds": 577,
+      "accel_rounds": 580,
+      "decel_rounds": 614,
+      "plan_s": 0.06639878999999382,
+      "error": null,
+      "fill_noisy": [
+       0.9462809917355371,
+       0.96900826446281,
+       0.9648760330578512
+      ]
+     },
+     {
+      "index": 27,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2872517027304771,
+      "transport_s": 0.027826702730477104,
+      "rounds": 1012,
+      "atom_moves": 1374,
+      "pickup_rounds": 612,
+      "putdown_rounds": 606,
+      "accel_rounds": 613,
+      "decel_rounds": 653,
+      "plan_s": 0.06567224800005533,
+      "error": null,
+      "fill_noisy": [
+       0.9607438016528925,
+       0.9545454545454546,
+       0.9566115702479339
+      ]
+     },
+     {
+      "index": 28,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2536089989104343,
+      "transport_s": 0.02454649891043431,
+      "rounds": 916,
+      "atom_moves": 1255,
+      "pickup_rounds": 540,
+      "putdown_rounds": 536,
+      "accel_rounds": 538,
+      "decel_rounds": 571,
+      "plan_s": 0.041857152999909886,
+      "error": null,
+      "fill_noisy": [
+       0.9524793388429752,
+       0.9648760330578512,
+       0.9607438016528925
+      ]
+     },
+     {
+      "index": 29,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2671920833227055,
+      "transport_s": 0.027317083322705493,
+      "rounds": 997,
+      "atom_moves": 1318,
+      "pickup_rounds": 563,
+      "putdown_rounds": 563,
+      "accel_rounds": 564,
+      "decel_rounds": 610,
+      "plan_s": 0.040792479999936404,
+      "error": null,
+      "fill_noisy": [
+       0.9400826446280992,
+       0.9483471074380165,
+       0.9648760330578512
+      ]
+     },
+     {
+      "index": 30,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2685249891681038,
+      "transport_s": 0.027237489168103812,
+      "rounds": 1005,
+      "atom_moves": 1302,
+      "pickup_rounds": 567,
+      "putdown_rounds": 565,
+      "accel_rounds": 568,
+      "decel_rounds": 623,
+      "plan_s": 0.0419932960001006,
+      "error": null,
+      "fill_noisy": [
+       0.9607438016528925,
+       0.9442148760330579,
+       0.9731404958677686
+      ]
+     },
+     {
+      "index": 31,
+      "valid": true,
+      "success": true,
+      "time_s": 0.25031653679018834,
+      "transport_s": 0.024054036790188332,
+      "rounds": 905,
+      "atom_moves": 1241,
+      "pickup_rounds": 533,
+      "putdown_rounds": 530,
+      "accel_rounds": 534,
+      "decel_rounds": 559,
+      "plan_s": 0.05893506099982915,
+      "error": null,
+      "fill_noisy": [
+       0.96900826446281,
+       0.9545454545454546,
+       0.9586776859504132
+      ]
+     },
+     {
+      "index": 32,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2972275017946885,
+      "transport_s": 0.028965001794688472,
+      "rounds": 1077,
+      "atom_moves": 1398,
+      "pickup_rounds": 630,
+      "putdown_rounds": 630,
+      "accel_rounds": 630,
+      "decel_rounds": 671,
+      "plan_s": 0.07263898399992286,
+      "error": null,
+      "fill_noisy": [
+       0.9566115702479339,
+       0.9504132231404959,
+       0.9710743801652892
+      ]
+     },
+     {
+      "index": 33,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2838557503525614,
+      "transport_s": 0.025993250352561392,
+      "rounds": 966,
+      "atom_moves": 1213,
+      "pickup_rounds": 607,
+      "putdown_rounds": 604,
+      "accel_rounds": 608,
+      "decel_rounds": 645,
+      "plan_s": 0.059134318999895186,
+      "error": null,
+      "fill_noisy": [
+       0.9442148760330579,
+       0.9297520661157025,
+       0.9483471074380165
+      ]
+     },
+     {
+      "index": 34,
+      "valid": true,
+      "success": true,
+      "time_s": 0.29345434162290923,
+      "transport_s": 0.02540434162290922,
+      "rounds": 947,
+      "atom_moves": 1225,
+      "pickup_rounds": 632,
+      "putdown_rounds": 628,
+      "accel_rounds": 633,
+      "decel_rounds": 651,
+      "plan_s": 0.07826496799998495,
+      "error": null,
+      "fill_noisy": [
+       0.9318181818181818,
+       0.9421487603305785,
+       0.9524793388429752
+      ]
+     },
+     {
+      "index": 35,
+      "valid": true,
+      "success": true,
+      "time_s": 0.33010660171779893,
+      "transport_s": 0.03180660171779892,
+      "rounds": 1148,
+      "atom_moves": 1432,
+      "pickup_rounds": 702,
+      "putdown_rounds": 699,
+      "accel_rounds": 706,
+      "decel_rounds": 742,
+      "plan_s": 0.07963723800003208,
+      "error": null,
+      "fill_noisy": [
+       0.9462809917355371,
+       0.9607438016528925,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 36,
+      "valid": true,
+      "success": true,
+      "time_s": 0.3085426929881469,
+      "transport_s": 0.029717692988146915,
+      "rounds": 1069,
+      "atom_moves": 1374,
+      "pickup_rounds": 658,
+      "putdown_rounds": 652,
+      "accel_rounds": 656,
+      "decel_rounds": 690,
+      "plan_s": 0.07720715700020264,
+      "error": null,
+      "fill_noisy": [
+       0.9628099173553719,
+       0.9504132231404959,
+       0.9545454545454546
+      ]
+     },
+     {
+      "index": 37,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2535445959492905,
+      "transport_s": 0.024844595949290532,
+      "rounds": 901,
+      "atom_moves": 1243,
+      "pickup_rounds": 538,
+      "putdown_rounds": 536,
+      "accel_rounds": 540,
+      "decel_rounds": 572,
+      "plan_s": 0.07429979399989861,
+      "error": null,
+      "fill_noisy": [
+       0.9607438016528925,
+       0.9669421487603306,
+       0.9669421487603306
+      ]
+     },
+     {
+      "index": 38,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2893905483272059,
+      "transport_s": 0.0280530483272059,
+      "rounds": 1002,
+      "atom_moves": 1226,
+      "pickup_rounds": 616,
+      "putdown_rounds": 611,
+      "accel_rounds": 619,
+      "decel_rounds": 656,
+      "plan_s": 0.04466436999996404,
+      "error": null,
+      "fill_noisy": [
+       0.9772727272727273,
+       0.9504132231404959,
+       0.9524793388429752
+      ]
+     },
+     {
+      "index": 39,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2958974657096213,
+      "transport_s": 0.03227246570962128,
+      "rounds": 1119,
+      "atom_moves": 1371,
+      "pickup_rounds": 621,
+      "putdown_rounds": 617,
+      "accel_rounds": 621,
+      "decel_rounds": 661,
+      "plan_s": 0.03489936200003285,
+      "error": null,
+      "fill_noisy": [
+       0.9566115702479339,
+       0.9504132231404959,
+       0.9504132231404959
+      ]
+     },
+     {
+      "index": 40,
+      "valid": true,
+      "success": true,
+      "time_s": 0.3153895075631974,
+      "transport_s": 0.030527007563197373,
+      "rounds": 1108,
+      "atom_moves": 1436,
+      "pickup_rounds": 669,
+      "putdown_rounds": 670,
+      "accel_rounds": 673,
+      "decel_rounds": 692,
+      "plan_s": 0.04252939299999525,
+      "error": null,
+      "fill_noisy": [
+       0.96900826446281,
+       0.9607438016528925,
+       0.9586776859504132
+      ]
+     },
+     {
+      "index": 41,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2396570959492902,
+      "transport_s": 0.024444595949290188,
+      "rounds": 885,
+      "atom_moves": 1092,
+      "pickup_rounds": 506,
+      "putdown_rounds": 504,
+      "accel_rounds": 508,
+      "decel_rounds": 549,
+      "plan_s": 0.04331656099998327,
+      "error": null,
+      "fill_noisy": [
+       0.9710743801652892,
+       0.9648760330578512,
+       0.9731404958677686
+      ]
+     },
+     {
+      "index": 42,
+      "valid": true,
+      "success": true,
+      "time_s": 0.23855550865276445,
+      "transport_s": 0.023130508652764448,
+      "rounds": 878,
+      "atom_moves": 1249,
+      "pickup_rounds": 509,
+      "putdown_rounds": 503,
+      "accel_rounds": 510,
+      "decel_rounds": 532,
+      "plan_s": 0.05660971699990114,
+      "error": null,
+      "fill_noisy": [
+       0.9628099173553719,
+       0.9607438016528925,
+       0.9586776859504132
+      ]
+     },
+     {
+      "index": 43,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2546283008589004,
+      "transport_s": 0.02415330085890041,
+      "rounds": 904,
+      "atom_moves": 1223,
+      "pickup_rounds": 546,
+      "putdown_rounds": 537,
+      "accel_rounds": 546,
+      "decel_rounds": 564,
+      "plan_s": 0.0508748709999054,
+      "error": null,
+      "fill_noisy": [
+       0.9648760330578512,
+       0.9586776859504132,
+       0.9648760330578512
+      ]
+     },
+     {
+      "index": 44,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2891436183182057,
+      "transport_s": 0.02715611831820569,
+      "rounds": 1015,
+      "atom_moves": 1333,
+      "pickup_rounds": 619,
+      "putdown_rounds": 612,
+      "accel_rounds": 622,
+      "decel_rounds": 641,
+      "plan_s": 0.05780634799998552,
+      "error": null,
+      "fill_noisy": [
+       0.9380165289256198,
+       0.9628099173553719,
+       0.9648760330578512
+      ]
+     },
+     {
+      "index": 45,
+      "valid": true,
+      "success": true,
+      "time_s": 0.2969759667991885,
+      "transport_s": 0.027850966799188415,
+      "rounds": 1008,
+      "atom_moves": 1319,
+      "pickup_rounds": 634,
+      "putdown_rounds": 630,
+      "accel_rounds": 634,
+      "decel_rounds": 672,
+      "plan_s": 0.04573837799989633,
+      "error": null,
+      "fill_noisy": [
+       0.9504132231404959,
+       0.9256198347107438,
+       0.9483471074380165
+      ]
+     },
+     {
+      "index": 46,
+      "valid": true,
+      "success": true,
+      "time_s": 0.24709398628384946,
+      "transport_s": 0.024293986283849434,
+      "rounds": 903,
+      "atom_moves": 1211,
+      "pickup_rounds": 525,
+      "putdown_rounds": 522,
+      "accel_rounds": 526,
+      "decel_rounds": 546,
+      "plan_s": 0.048113290999936,
+      "error": null,
+      "fill_noisy": [
+       0.96900826446281,
+       0.9566115702479339,
+       0.9380165289256198
+      ]
+     },
+     {
+      "index": 47,
+      "valid": true,
+      "success": true,
+      "time_s": 0.32185653858487545,
+      "transport_s": 0.03089403858487544,
+      "rounds": 1097,
+      "atom_moves": 1333,
+      "pickup_rounds": 683,
+      "putdown_rounds": 683,
+      "accel_rounds": 686,
+      "decel_rounds": 735,
+      "plan_s": 0.04077995700004067,
+      "error": null,
+      "fill_noisy": [
+       0.9338842975206612,
+       0.9442148760330579,
+       0.9566115702479339
+      ]
+     },
+     {
+      "index": 48,
+      "valid": true,
+      "success": true,
+      "time_s": 0.25299361831820527,
+      "transport_s": 0.025656118318205245,
+      "rounds": 955,
+      "atom_moves": 1312,
+      "pickup_rounds": 540,
+      "putdown_rounds": 528,
+      "accel_rounds": 542,
+      "decel_rounds": 557,
+      "plan_s": 0.056116590000101496,
+      "error": null,
+      "fill_noisy": [
+       0.9669421487603306,
+       0.9607438016528925,
+       0.9504132231404959
+      ]
+     },
+     {
+      "index": 49,
+      "valid": true,
+      "success": true,
+      "time_s": 0.26288571247280723,
+      "transport_s": 0.025810712472807196,
+      "rounds": 950,
+      "atom_moves": 1325,
+      "pickup_rounds": 558,
+      "putdown_rounds": 555,
+      "accel_rounds": 559,
+      "decel_rounds": 599,
+      "plan_s": 0.0526744010001039,
+      "error": null,
+      "fill_noisy": [
+       0.9793388429752066,
+       0.9669421487603306,
+       0.9607438016528925
+      ]
+     }
+    ],
+    "emit_env": {
+     "python": "3.13.18",
+     "numpy": "2.5.3",
+     "machine": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+     "processor": "x86_64",
+     "atommovr_file": "vendor/atommovr-cca2553/atommovr/__init__.py"
+    }
+   },
+   "comparison": {
+    "time_ratio": 5.3410168325843514,
+    "time_reduction": -4.3410168325843514,
+    "plan_ratio": 0.4462299263945322,
+    "ref_plan_median_s": 0.14121512425003857,
+    "fill_diff": 0.012713498622589414,
+    "fill_diff_paired_sem": 0.0014974419519874068,
+    "checks": {
+     "time": false,
+     "noiseless_success": true,
+     "planning_time": true,
+     "fill": true
+    },
+    "pass": false,
+    "time_reduction_ci95": [
+     -4.568837452251424,
+     -4.126929037338635
+    ],
+    "ref_plan_medians_s": [
+     0.1470984175000467,
+     0.13533183100003043
+    ]
+   },
+   "panel": {
+    "name": "dev",
+    "L": 30,
+    "target_size": 22,
+    "n_shots": 50,
+    "sha256": "99fd9a493cc983fb7513b755d88770a715d2ffde4dedb7be6332d42832b04f28",
+    "redraws": 0
+   },
+   "files_sha256": {
+    "ref_a": "be3e1983f66fba2036878261f83abbab442ca148a4718d68e3304585f85dad4e",
+    "cand": "c6060f38e08e1913866f0b058025522092d6f9745aa42faaba833d8312c979e6",
+    "ref_b": "fc2adef578826789691b309f775436f9ca291c7a0d757122db71a2d329e412b7"
+   },
+   "emit_seconds": {
+    "ref_a": 9.69352392399992,
+    "cand": 4.4414403569999195,
+    "ref_b": 8.671031353999979
+   }
+  }
+ },
+ "verdict": "MISS",
+ "finished_utc": "2026-11-30T23:05:59.903555+00:00"
+}
