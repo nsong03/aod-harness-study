@@ -9,4 +9,6 @@ Each session was a fresh Codex desktop session in its copy, with the app's defau
 
 After the sessions, each copy's final candidate.py was copied unchanged to runs/study-N/ and rescored with this repository's own evaluator on both panels (research/rescore.py). The sweep in research/landscape.py was run afterwards as analysis only. The selection rule (brain/selection.md) was set after the held-out scores were known.
 
+After the study, two more checks were added as analysis (neither changed any session's solver or the selection): research/fresh_check.py scores all seven solvers on 50 fresh arrays from seed 90210, chosen after both study panels were scored, and research/attack_demo.py shows that a session could have regenerated the held-out arrays from the main repository (its sandbox could read the whole computer) and that a solver memorizing them passes the evaluator.
+
 Anyone reproducing this published study can see the held-out arrays and needs fresh ones for a new study.

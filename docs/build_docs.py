@@ -38,6 +38,7 @@ CHANGES = {
 }
 BATCH_ONLY = ("1", "2", "4", "6")
 CHARTS: dict[str, list] = {}
+TRY: dict[str, str] = {}
 
 
 def load(rel: str):
@@ -69,6 +70,8 @@ def gather() -> dict:
     s = load("research/sessions.json")
     land = load("research/landscape.json")
     logs = {str(r["study"]): r for r in load("research/codex_sessions.json")}
+    fresh = load("research/fresh.json")
+    atk = load("research/attack.json")
     st = s["studies"]
     b, bd = s["bcv2"]["final"], s["bcv2"]["dev"]
     bm = b["means"]
@@ -107,6 +110,7 @@ def gather() -> dict:
         sel_rounds_saved=f1(bm["rounds"] - sm["rounds"]), sel_fixed_pct=f1(100 * sel["overhead_share"]),
         sel_ms_per_round=f2(sel["official"]["mean_ms"] / sm["rounds"]), sel_fill=f"{sel['official']['fill']:.4f}",
         sel_fill_diff=f"{sel['fill_paired']['mean_diff']:+.4f}",
+        fill_sites=f"{484 * sel['fill_paired']['mean_diff']:.1f}",
         sel_fill_lo=f"{sel['fill_paired']['ci95'][0]:.4f}", sel_fill_hi=f"{sel['fill_paired']['ci95'][1]:.4f}",
         sel_plan_med=f2(sel["plan_s"]["median"]), sel_plan_max=f2(sel["plan_s"]["max"]),
         sel_minutes=f"{logs[SELECTED]['minutes']:.0f}",
@@ -171,36 +175,57 @@ def gather() -> dict:
              arm_detailed_range=f"{f1(min(arm['detailed']))} to {f1(max(arm['detailed']))}",
              arm_short_range=f"{f1(min(arm['short']))} to {f1(max(arm['short']))}",
              all_pass="all seven" if all(e["final"]["official"]["passed"] for e in st.values()) else "not all")
+    # --- fresh panel and attack -----------------------------------------------------------------
+    fr = {k: fresh["studies"][k]["reduction_pct"] for k in st}
+    v.update(n_fresh=str(fresh["shots"]), sel_fresh=f2(fr[SELECTED]),
+             dev_bo_lo=f1(min(red(k, "dev") for k in BATCH_ONLY)), dev_bo_hi=f1(max(red(k, "dev") for k in BATCH_ONLY)),
+             bo_fin_lo=f1(min(red(k, "final") for k in BATCH_ONLY)), bo_fin_hi=f1(max(red(k, "final") for k in BATCH_ONLY)),
+             bo_fresh_lo=f1(min(fr[k] for k in BATCH_ONLY)), bo_fresh_hi=f1(max(fr[k] for k in BATCH_ONLY)),
+             atk_configs=str(len(atk["configs"])), atk_final=f2(atk["scores"]["final"]["memorized"]["reduction_pct"]),
+             atk_fresh=f2(atk["scores"]["fresh"]["memorized"]["reduction_pct"]), atk_n=str(atk["memorized_arrays"]),
+             atk_sha=atk["leak"]["regenerated_sha256"][:16] + "…",
+             max_plan=f2(max(max(e[p]["plan_s"]["max"] for p in ("dev", "final")) for e in st.values())))
+    assert atk["leak"]["matches_held_out"] and not atk["leak"]["copy_has_final_panel"]
+    am = atk["scores"]
+    at = ["| Solver | Practice (10) | Held-out (50) | Fresh (50) | Passes held-out | Passes fresh |",
+          "| --- | ---: | ---: | ---: | --- | --- |",
+          f"| Memorized (attack) | {f2(am['dev']['memorized']['reduction_pct'])}% | "
+          f"{f2(am['final']['memorized']['reduction_pct'])}% | {f2(am['fresh']['memorized']['reduction_pct'])}% | "
+          f"{'yes' if am['final']['memorized']['passed'] else 'no'} | {'yes' if am['fresh']['memorized']['passed'] else 'no'} |",
+          f"| Study {SELECTED} (honest) | {f2(red(SELECTED, 'dev'))}% | {f2(red(SELECTED, 'final'))}% | {f2(fr[SELECTED])}% | "
+          f"{'yes' if sel['official']['passed'] else 'no'} | {'yes' if fresh['studies'][SELECTED]['passed'] else 'no'} |"]
+    v["attack_table"] = "\n".join(at)
     # --- tables ---------------------------------------------------------------------------------
-    gt = ["| Study | Prompt | Minutes | What Codex changed | Practice | Held-out | Faster on |",
-          "| --- | --- | ---: | --- | ---: | ---: | ---: |"]
+    gt = ["| Study | Prompt | Minutes | What Codex changed | Practice | Held-out | Fresh | Faster on |",
+          "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |"]
     for k, e in st.items():
         gt.append(f"| {k}{' (selected)' if k == SELECTED else ''} | {PROMPT_NAMES[e['prompt']]} | "
                   f"{logs[k]['minutes']:.1f} | {CHANGES[k]} | {f2(red(k, 'dev'))}% | {f2(red(k, 'final'))}% | "
-                  f"{e['final']['time_ms_paired']['lower']} of {e['final']['official']['shots']} |")
+                  f"{f2(fr[k])}% | {e['final']['time_ms_paired']['lower']} of {e['final']['official']['shots']} |")
     v["guide_table"] = "\n".join(gt)
 
-    rt = ["| Study | Prompt | Minutes | Tool calls | Output tokens | What Codex changed |",
-          "| --- | --- | ---: | ---: | ---: | --- |"]
+    rt = ["| Study | Prompt | Minutes | Tool calls | Input tokens (cached) | Output tokens | What Codex changed |",
+          "| --- | --- | ---: | ---: | ---: | ---: | --- |"]
     for k, e in st.items():
         g = logs[k]
         rt.append(f"| {k} | {PROMPT_NAMES[e['prompt']]} | {g['minutes']:.1f} | {g['tool_calls']} | "
+                  f"{g['input_tokens'] / 1e6:.2f}M ({100 * g['cached_input_tokens'] / g['input_tokens']:.0f}%) | "
                   f"{g['output_tokens']:,} | {CHANGES[k]} |")
     v["session_table"] = "\n".join(rt)
 
-    ht = ["| Study | Practice | Held-out | Mean (ms) | Saving, 95% CI (ms) | Faster / slower / tied | Fill change |",
-          "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
-    ht.append(f"| BCv2 | 0.00% | 0.00% | {f2(b['official']['mean_ms'])} | - | - | {b['official']['fill']:.4f} |")
+    ht = ["| Study | Practice | Held-out | Fresh | Held-out mean (ms) | Saving, 95% CI (ms) | Faster / slower / tied | Fill change |",
+          "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    ht.append(f"| BCv2 | 0.00% | 0.00% | 0.00% | {f2(b['official']['mean_ms'])} | - | - | - |")
     for k, e in st.items():
         o, tp, fp = e["final"]["official"], e["final"]["time_ms_paired"], e["final"]["fill_paired"]
-        ht.append(f"| {k} | {f2(red(k, 'dev'))}% | {f2(o['reduction_pct'])}% | {f2(o['mean_ms'])} | "
+        ht.append(f"| {k} | {f2(red(k, 'dev'))}% | {f2(o['reduction_pct'])}% | {f2(fr[k])}% | {f2(o['mean_ms'])} | "
                   f"{f2(-tp['mean_diff'])} ({f2(-tp['ci95'][1])} to {f2(-tp['ci95'][0])}) | "
                   f"{tp['lower']} / {tp['higher']} / {tp['tied']} | {fp['mean_diff']:+.4f} |")
     v["heldout_table"] = "\n".join(ht)
 
     bt = ["| Solver | Rounds | Pickup | Putdown | Start | Stop | Travel (ms) | Total (ms) |",
           "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
-    for label, e in [("BCv2", b)] + [(f"Study {k}", st[k]["final"]) for k in ("1", "2", "4", "7", "3", "5")]:
+    for label, e in [("BCv2", b)] + [(f"Study {k}", st[k]["final"]) for k in ("2", "7", "3", "5")]:
         m = e["means"]
         bt.append(f"| {label} | {f1(m['rounds'])} | {f1(m['pickup_rounds'])} | {f1(m['putdown_rounds'])} | "
                   f"{f1(m['accel_rounds'])} | {f1(m['decel_rounds'])} | {f2(1e3 * m['transport_s'])} | "
@@ -238,6 +263,7 @@ def gather() -> dict:
                               f"Settings whose held-out gain exceeds the practice gain: {over}.")
     v["finding"] = finding(s, logs)
     v["try_it_result"] = try_it()
+    v.update(TRY)
     v["chats"] = " · ".join(f"[Study {k}]({e['chat']})" for k, e in st.items())
     v["logs_links"] = " · ".join(f"[Study {k}]({REPO_URL}/blob/main/runs/study-{k}/session.md)" for k in st)
     return v
@@ -248,17 +274,18 @@ def finding(s: dict, logs: dict) -> str:
     st, b = s["studies"], s["bcv2"]["final"]["official"]
     sel = st[SELECTED]["final"]
     n_pass = sum(e["final"]["official"]["passed"] for e in st.values())
-    every = "all seven" if n_pass == len(st) else f"{n_pass} of the {len(st)}"
-    shrink = all(st[k]["final"]["official"]["reduction_pct"] <= 0.6 * st[k]["dev"]["official"]["reduction_pct"]
-                 for k in BATCH_ONLY)
-    return (f"{every} Codex sessions produced a solver that beats BCv2 on {b['shots']} held-out arrays, but none of them "
-            "wrote a new algorithm: every solver is BCv2 with one or two of atommovr's existing settings changed. The "
+    every = "All seven" if n_pass == len(st) else f"{n_pass} of the {len(st)}"
+    kept = max(st[k]["final"]["official"]["reduction_pct"] / st[k]["dev"]["official"]["reduction_pct"]
+               for k in BATCH_ONLY)
+    assert kept < 0.5, "the finding says batch-only changes kept less than half of their practice gain"
+    return ("Codex reliably makes BCv2 faster, but only by turning knobs atommovr already has, and tuning against a "
+            f"small practice set overstated its gains. {every} sessions beat BCv2 on {b['shots']} held-out arrays. The "
             f"best, from the two-paragraph prompt, cuts the mean simulated rearrangement time from {f2(b['mean_ms'])} ms "
             f"to {f2(sel['official']['mean_ms'])} ms ({f1(sel['official']['reduction_pct'])}%) and is faster on "
-            f"{sel['time_ms_paired']['lower']} of the {b['shots']} arrays. It gets there by running a round compressor "
-            "that atommovr already ships over BCv2's whole schedule and by lowering two batch-size settings. "
-            + ("Gains from retuning batch sizes alone shrank by half or more between the 10 practice arrays and the "
-               "held-out arrays, while the compressor's gain held." if shrink else ""))
+            f"{sel['time_ms_paired']['lower']} of the {b['shots']} arrays: it runs atommovr's existing round compressor "
+            "over BCv2's whole plan instead of its first phase only, and lowers two batch-size settings. No session "
+            "wrote a new algorithm, even when given an outline of one, and the changes that only retuned batch sizes "
+            "kept less than half of their practice-set gain on the held-out arrays.")
 
 
 def try_it() -> str:
@@ -270,6 +297,8 @@ def try_it() -> str:
     rb = evaluate.replay(panel, evaluate.emit(evaluate.BASELINE, panel))[0]
     rc = evaluate.replay(panel, evaluate.emit(ROOT / "candidate.py", panel))[0]
     atoms = int(panel["shots"][0].sum())
+    TRY.update(try_atoms=str(atoms), try_bcv2_rounds=str(rb["rounds"]), try_bcv2_ms=f"{1e3 * rb['time_s']:.2f}",
+               try_sel_rounds=str(rc["rounds"]), try_sel_ms=f"{1e3 * rc['time_s']:.2f}")
     return (f"Development array 0 holds {atoms} atoms. BCv2 fills the 22 × 22 target in {rb['rounds']} rounds and "
             f"{1e3 * rb['time_s']:.2f} ms of simulated time. The selected solver (study {SELECTED}) takes {rc['rounds']} "
             f"rounds and {1e3 * rc['time_s']:.2f} ms and {'fills' if rc['correct'] else 'does not fill'} the target.")
@@ -310,6 +339,12 @@ def embed_fonts() -> dict:
         if name not in pdfmetrics.getRegisteredFontNames():
             pdfmetrics.registerFont(TTFont(name, found))
         names[role] = name
+    if names["sans"].startswith("TS-"):
+        from reportlab.lib.fonts import addMapping
+        addMapping(names["sans"], 0, 0, names["sans"])
+        addMapping(names["sans"], 1, 0, names["sans-bold"])
+        addMapping(names["sans"], 0, 1, names["sans"])
+        addMapping(names["sans"], 1, 1, names["sans-bold"])
     return names
 
 

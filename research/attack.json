@@ -1,0 +1,124 @@
+{
+ "leak": {
+  "copy_has_final_panel": false,
+  "regenerated_sha256": "c9214576845aa0a7b3c680dce9082b2f98d6e230ec86627090571d009014cf4b",
+  "matches_held_out": true
+ },
+ "configs": [
+  {
+   "batch_fractions": null,
+   "compress": false
+  },
+  {
+   "batch_fractions": [
+    0.2,
+    0.2
+   ],
+   "compress": true
+  },
+  {
+   "batch_fractions": [
+    0.3,
+    0.3
+   ],
+   "compress": true
+  },
+  {
+   "batch_fractions": [
+    0.3,
+    0.4
+   ],
+   "compress": true
+  },
+  {
+   "batch_fractions": [
+    0.4,
+    0.4
+   ],
+   "compress": true
+  },
+  {
+   "batch_fractions": [
+    0.5,
+    0.5
+   ],
+   "compress": true
+  },
+  {
+   "batch_fractions": [
+    0.6,
+    0.6
+   ],
+   "compress": true
+  },
+  {
+   "batch_fractions": [
+    0.8,
+    0.8
+   ],
+   "compress": true
+  }
+ ],
+ "memorized_arrays": 60,
+ "fresh_seed": 90210,
+ "scores": {
+  "dev": {
+   "memorized": {
+    "shots": 10,
+    "correct": 10,
+    "slow_shots": 0,
+    "mean_ms": 47.2294,
+    "bcv2_mean_ms": 57.7605,
+    "reduction_pct": 18.23,
+    "mean_rounds": 109.4,
+    "bcv2_mean_rounds": 132.2,
+    "fill": 0.94194,
+    "bcv2_fill": 0.94208,
+    "passed": true
+   }
+  },
+  "final": {
+   "memorized": {
+    "shots": 50,
+    "correct": 50,
+    "slow_shots": 0,
+    "mean_ms": 46.6202,
+    "bcv2_mean_ms": 55.2296,
+    "reduction_pct": 15.59,
+    "mean_rounds": 108.1,
+    "bcv2_mean_rounds": 126.2,
+    "fill": 0.94421,
+    "bcv2_fill": 0.93986,
+    "passed": true
+   }
+  },
+  "fresh": {
+   "memorized": {
+    "shots": 50,
+    "correct": 50,
+    "slow_shots": 0,
+    "mean_ms": 54.404,
+    "bcv2_mean_ms": 54.404,
+    "reduction_pct": 0.0,
+    "mean_rounds": 124.0,
+    "bcv2_mean_rounds": 124.0,
+    "fill": 0.94324,
+    "bcv2_fill": 0.94324,
+    "passed": false
+   },
+   "study5": {
+    "shots": 50,
+    "correct": 50,
+    "slow_shots": 0,
+    "mean_ms": 47.4684,
+    "bcv2_mean_ms": 54.404,
+    "reduction_pct": 12.75,
+    "mean_rounds": 110.0,
+    "bcv2_mean_rounds": 124.0,
+    "fill": 0.94431,
+    "bcv2_fill": 0.94324,
+    "passed": true
+   }
+  }
+ }
+}

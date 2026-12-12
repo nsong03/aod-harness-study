@@ -1,6 +1,7 @@
 """Reproduce every saved score without network access or a model account.
 
   python verify.py              (several minutes)
+  python verify.py --fresh      (also rescores all seven on the 50 fresh arrays, ~4 more minutes)
   python verify.py --landscape  (also re-runs the 24-setting sweep, about 10 more minutes)
 
 Checks the vendored atommovr against its pinned hash, runs the worked example, then
@@ -61,6 +62,19 @@ if __name__ == "__main__":
     assert (ROOT / "candidate.py").read_bytes() == (ROOT / "runs" / f"study-{SELECTED}" / "candidate.py").read_bytes()
     assert score("candidate.py") == record["studies"][SELECTED]["final"]["official"]
     print(f"candidate.py is study {SELECTED}'s solver, unchanged, and reproduces.")
+    if "--fresh" in sys.argv:
+        sys.path.insert(0, str(ROOT))
+        import evaluate as E
+        from research.attack_demo import fresh_panel
+
+        saved = json.loads((ROOT / "research" / "fresh.json").read_text(encoding="utf-8"))
+        panel = fresh_panel()
+        assert panel["sha256"] == saved["sha256"], "fresh panel differs"
+        ref = E.reference(panel)
+        for k, row in saved["studies"].items():
+            got = E.summarize(E.replay(panel, E.emit(ROOT / "runs" / f"study-{k}" / "candidate.py", panel)), ref)
+            assert got == row, f"study {k} fresh"
+        print("All seven fresh-panel results reproduce.")
     if "--landscape" in sys.argv:
         saved = json.loads((ROOT / "research" / "landscape.json").read_text(encoding="utf-8"))
         sys.path.insert(0, str(ROOT))
