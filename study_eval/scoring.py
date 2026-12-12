@@ -1,17 +1,15 @@
-"""Replay move sets on the atommovr simulator and compute study metrics.
+"""Replay move lists on the atommovr simulator: validity, simulated time, noisy fill.
 
-This module imports `atommovr` from whatever is first on sys.path. The frozen
-evaluator puts the pristine vendored copy (commit cca2553) there; the dev
-checks inside a workspace use the workspace copy.
+This module imports `atommovr` from whatever is first on sys.path. evaluate.py puts
+the vendored, unmodified copy (commit cca2553) there.
 
-Moves are exchanged as plain integers: rounds -> [[from_row, from_col, to_row, to_col], ...].
+Moves are plain integers: rounds -> [[from_row, from_col, to_row, to_col], ...].
 """
 
 from __future__ import annotations
 
 import math
 import operator
-from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -213,116 +211,3 @@ def replay_noisy_fill(init, rounds, L, target_size, seed: int) -> float:
         raise InvalidMoves(f"simulator rejected the move set (noisy replay): {str(e)[:300]}") from e
     t = arr.target[:, :, 0]
     return float(np.sum(arr.matrix[:, :, 0] * t) / np.sum(t))
-
-
-# ---------------------------------------------------------------------------
-# Panel scoring
-# ---------------------------------------------------------------------------
-
-def score_panel(panel: dict, emitted: dict, with_noise: bool = True) -> dict:
-    """Score emitted moves for every shot of a panel.
-
-    `emitted` = {"shots": [{"index", "rounds", "plan_s", "error"}, ...]}.
-    """
-    L, ts = panel["L"], panel["target_size"]
-    per_shot = []
-    for i in range(panel["n_shots"]):
-        e = emitted["shots"][i]
-        assert e["index"] == i, "emitted shots out of order"
-        rec = {"index": i, "plan_s": e.get("plan_s"), "valid": False, "error": e.get("error")}
-        if rec["error"] is None:
-            try:
-                rec.update(replay_deterministic(panel["shots"][i], e["rounds"], L, ts))
-                rec["valid"] = True
-                if with_noise:
-                    rec["fill_noisy"] = [
-                        replay_noisy_fill(panel["shots"][i], e["rounds"], L, ts, s)
-                        for s in panel["noise_seeds"][i]
-                    ]
-            except InvalidMoves as ex:
-                rec["error"] = str(ex)
-        if not rec["valid"]:
-            rec["success"] = False
-            if with_noise:
-                rec["fill_noisy"] = [0.0] * len(panel["noise_seeds"][i])
-        per_shot.append(rec)
-    return {"per_shot": per_shot, "aggregate": aggregate(per_shot, with_noise)}
-
-
-def aggregate(per_shot: list, with_noise: bool = True) -> dict:
-    n = len(per_shot)
-    valid = [r for r in per_shot if r["valid"]]
-
-    def mean(key):
-        return float(np.mean([r[key] for r in valid])) if valid else float("nan")
-
-    plans = [r["plan_s"] for r in per_shot if r.get("plan_s") is not None]
-    agg = {
-        "n_shots": n,
-        "n_valid": len(valid),
-        "n_success": sum(1 for r in per_shot if r.get("success")),
-        "mean_time_s": mean("time_s") if len(valid) == n else float("nan"),
-        "mean_time_valid_only_s": mean("time_s"),
-        "mean_transport_s": mean("transport_s"),
-        "mean_rounds": mean("rounds"),
-        "mean_moves": mean("moves"),
-        "mean_atom_moves": mean("atom_moves"),
-        "mean_pickup_rounds": mean("pickup_rounds"),
-        "mean_putdown_rounds": mean("putdown_rounds"),
-        "mean_accel_rounds": mean("accel_rounds"),
-        "mean_decel_rounds": mean("decel_rounds"),
-        "total_collision_losses": int(sum(r["collision_losses"] for r in valid)) if valid else 0,
-        "max_h_tones": int(max((r["max_h_tones"] for r in valid), default=0)),
-        "max_v_tones": int(max((r["max_v_tones"] for r in valid), default=0)),
-        "median_plan_s": float(np.median(plans)) if plans else float("nan"),
-        "max_plan_s": float(np.max(plans)) if plans else float("nan"),
-        "first_error": next((f"shot {r['index']}: {r['error']}" for r in per_shot if r.get("error")), None),
-    }
-    if with_noise:
-        fills = np.array([np.mean(r["fill_noisy"]) for r in per_shot])
-        agg["mean_fill_noisy"] = float(np.mean(fills))
-        agg["sem_fill_noisy"] = float(np.std(fills, ddof=1) / math.sqrt(n)) if n > 1 else float("nan")
-    return agg
-
-
-def compare(cand: dict, ref: dict, thr: dict, ref_plan_median_s: float | None = None,
-            with_noise: bool = True, n_boot: int = 2000) -> dict:
-    """Pass/fail against the reference (BCv2) on the same panel, plus paired statistics."""
-    ca, ra = cand["aggregate"], ref["aggregate"]
-    ref_plan = ref_plan_median_s if ref_plan_median_s is not None else ra["median_plan_s"]
-    all_valid_success = ca["n_success"] == ca["n_shots"]
-    all_valid = ca["n_valid"] == ca["n_shots"]
-    time_ratio = ca["mean_time_s"] / ra["mean_time_s"] if all_valid else float("nan")
-    plan_ratio = ca["median_plan_s"] / ref_plan if ref_plan and ref_plan > 0 else float("nan")
-
-    checks = {
-        "time": bool(all_valid_success and time_ratio <= 1.0 - thr["time_reduction_target"]),
-        "noiseless_success": bool(all_valid_success),
-        "planning_time": bool(plan_ratio <= thr["plan_time_ratio_max"]),
-    }
-    out = {
-        "time_ratio": time_ratio,
-        "time_reduction": 1.0 - time_ratio if not math.isnan(time_ratio) else float("nan"),
-        "plan_ratio": plan_ratio,
-        "ref_plan_median_s": ref_plan,
-    }
-    if with_noise:
-        fill_diff = ca["mean_fill_noisy"] - ra["mean_fill_noisy"]
-        checks["fill"] = bool(fill_diff >= -thr["fill_tolerance"])
-        out["fill_diff"] = fill_diff
-        cf = np.array([np.mean(r["fill_noisy"]) for r in cand["per_shot"]])
-        rf = np.array([np.mean(r["fill_noisy"]) for r in ref["per_shot"]])
-        d = cf - rf
-        out["fill_diff_paired_sem"] = float(np.std(d, ddof=1) / math.sqrt(len(d))) if len(d) > 1 else float("nan")
-    out["checks"] = checks
-    out["pass"] = bool(all(checks.values()))
-
-    # paired bootstrap CI for the reduction in mean time (shots resampled jointly)
-    if all_valid_success:
-        ct = np.array([r["time_s"] for r in cand["per_shot"]])
-        rt = np.array([r["time_s"] for r in ref["per_shot"]])
-        rng = np.random.default_rng(12345)
-        idx = rng.integers(0, len(ct), size=(n_boot, len(ct)))
-        red = 1.0 - ct[idx].mean(axis=1) / rt[idx].mean(axis=1)
-        out["time_reduction_ci95"] = [float(np.percentile(red, 2.5)), float(np.percentile(red, 97.5))]
-    return out

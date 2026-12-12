@@ -1,8 +1,9 @@
 # One-time setup on Windows. Double-click run_setup.cmd, or in PowerShell:
 #   powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
-# Creates .venv with Python 3.11+, installs requirements, checks the reading
-# packet, runs check_setup.py --tests, and reports on Codex CLI. Everything it
-# prints is also written to setup_log.txt.
+# Creates .venv with Python 3.11+, installs requirements, fetches the reading
+# packet, runs the tests and the worked example, and reports on Codex CLI
+# (with a one-request smoke test if it is signed in). Everything it prints is
+# also written to setup_log.txt.
 
 $ErrorActionPreference = "Continue"
 $root = $PSScriptRoot
@@ -93,8 +94,11 @@ $pdfs = @(Get-ChildItem -Path "refs\packet" -Filter *.pdf -ErrorAction SilentlyC
 if ($pdfs -lt 7) { Run $py @("refs\fetch_refs.py") | Out-Null } else { Log "7 papers present" }
 
 # ---------------------------------------------------------------- 4. Checks
-Log "`n== 4. check_setup.py --tests"
-$rc = Run $py @("check_setup.py", "--tests")
+Log "`n== 4. Tests and worked example"
+$env:PYTHONUTF8 = "1"
+$rc = Run $py @("-m", "pytest", "-q", "tests")
+$rc2 = Run $py @("check_example.py")
+if ($rc -eq 0) { $rc = $rc2 }
 
 # ---------------------------------------------------------------- 5. Codex CLI
 Log "`n== 5. Codex CLI"
@@ -140,10 +144,10 @@ if ($codexPath) {
 # ---------------------------------------------------------------- 6. Agent smoke test
 Log "`n== 6. Codex smoke test (one short request: write a file, run the study Python)"
 if ($loggedIn) {
-    Run $py @("campaigns\smoke_test.py", "--tool", "codex") | Out-Null
-} else { Log "skipped: codex is not logged in (run: codex login)" }
+    Run $py @("research\trials.py", "--smoke") | Out-Null
+} else { Log "skipped: codex is not logged in (run: codex login, then: .venv\Scripts\python research\trials.py --smoke)" }
 foreach ($f in "$env:USERPROFILE\.codex\AGENTS.md", "$env:USERPROFILE\.claude\CLAUDE.md") {
-    if (Test-Path $f) { Log "NOTE: global instruction file $f exists (it would apply to both arms)" }
+    if (Test-Path $f) { Log "NOTE: global instruction file $f exists (the runner passes --ignore-user-config, but check it)" }
 }
 
-Log "`nSETUP FINISHED $(Get-Date -Format o) (check_setup exit code $rc)"
+Log "`nSETUP FINISHED $(Get-Date -Format o) (tests and example exit code $rc)"

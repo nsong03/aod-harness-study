@@ -7,3 +7,4 @@ setuptools
 imageio==2.36.1
 pytest
 pypdf
+reportlab

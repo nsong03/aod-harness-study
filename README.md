@@ -1,72 +1,36 @@
-# Does a harness help a coding agent beat BCv2 at AOD atom rearrangement?
+# Tweezer Sort
 
-Course project, CSCI 4922/5922 extra credit. A coding agent is asked to make
-[atommovr](https://github.com/bernienlab/atommovr) (commit `cca2553`), an
-open-source simulator for rearranging atoms in optical-tweezer arrays with
-acousto-optic deflectors (AODs), meaningfully better.
+Fill an atom array in less simulated time than atommovr's newest algorithm. <!-- result -->The three Codex sessions have not been run yet; the starting policy is BCv2 itself.<!-- /result -->
 
-**Objective.** An algorithm that fills the centered 22 × 22 target of a 30 × 30
-array, loaded at 60 %, at least **X %** faster in simulated time than the
-repository's best algorithm for the task (BCv2, "Balance & Compact"), with every
-shot still correct, no extra atom loss under noise, and planning time at most 2×
-BCv2's. X = 30 % unless the pilot already clears it (`PREREG.md`).
+[Project guide (PDF)](docs/project-guide.pdf) · [Experiment record (PDF)](docs/experiment-record.pdf) · [Every actual prompt and reply](runs/) · [Complete scores](research/results.json)
 
-**Comparison.** The same agent, model, budget (60 minutes), papers and development
-check, with and without a harness (workflow and stop rules, notes on the
-simulator's cost model, a cost-breakdown tool, an experiment log). Three
-campaigns per arm, scored once by a frozen evaluator on sealed test shots.
+## Try it in Cursor's terminal
 
-**Why it is not easy.** On the development shots BCv2 takes 54.5 ms per shot, and
-94 % of that is per-round pickup/putdown/accel/decel overhead (about 120 rounds).
-Tuning BCv2's only parameter gains at most 3.5 % (`reference/bcv2_param_sweep.txt`),
-and the repository's other algorithms are 5 to 6.5× slower (`reference/`).
+Use Python 3.11+ with the packages in `requirements.txt` (`pip install -r requirements.txt`). No network, model key or dataset download is needed.
 
-- What is fixed in advance: `PREREG.md`
-- How to run it, step by step: `RUNBOOK.md`
-- What the report needs and where each number comes from: `report/REPORT_OUTLINE.md`
-
-## Quick check (offline)
-
-```
-python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Windows: run_setup.cmd
-python refs/fetch_refs.py       # the 7 papers both arms read (not redistributed here)
-python check_setup.py --tests   # environment, reference numbers, evaluator attack tests
-python verify.py                # re-scores every saved move file and prints the campaign table
+```sh
+python check_example.py
+python verify.py
+python score.py
 ```
 
-## Layout
+The last command exits 1 if the selected implementation misses the frozen target. The verification command succeeds when the recorded measurements reproduce, including a recorded miss; it rescores every saved candidate on the 50 reserved arrays and takes a few minutes. `python app.py 0` shows BCv2 and the selected policy on one development array.
 
-| path | what |
-|---|---|
-| `vendor/atommovr-cca2553/` | pinned upstream snapshot (MIT licence), minus its 56 MB paper-data folder; used by the evaluator and copied into every workspace |
-| `study_eval/` | problem definition (`contract.py`), test-shot generation (`panels.py`), replay and scoring (`scoring.py`) |
-| `evaluator/` | frozen evaluator: `emit_moves.py` runs a candidate in its own process; `score_candidate.py` replays its moves on the pristine simulator; `MANIFEST.json` pins every file it depends on |
-| `templates/common/` | what every workspace gets: `TASK.md`, `submission.py` (starts as BCv2), `devscore.py` |
-| `templates/harness/` | what only the harness arm gets: `AGENTS.md`, `brain/` (workflow, status, domain notes, experiment log), `tools/devbench.py` |
-| `prompts/` | the one-paragraph prompt for each arm |
-| `refs/` | the reading packet both arms get: `fetch_refs.py` and its index (7 arXiv papers) |
-| `campaigns/` | `new_campaign.py`, `run_agent.py`, `finalize_campaign.py`, `score_sealed.py`, `audit_transcript.py`, `make_sealed_seed.py`, `freeze_prereg.py`, `smoke_test.py` |
-| `runs/<id>/` | one folder per campaign: prompt, agent event stream, record, audit, diff, git history bundle, archived final workspace, dev and sealed results |
-| `reference/` | built-in algorithms scored on the development shots; BCv2 parameter sweep |
-| `tests/` | attack tests: the evaluator must reject or neutralise cheating candidates |
-| `verify.py`, `check_setup.py` | offline re-derivation of every saved number; environment and reproducibility check |
-| `setup_windows.ps1`, `run_setup.cmd`, `smoke_test.cmd` | Windows setup and agent smoke test |
+## Study design
 
-## How the evaluator resists gaming
+A neutral-atom array is loaded at 60% on a 30 × 30 grid and must be sorted into a gap-free 22 × 22 block with acousto-optic deflector moves. Every move list is replayed on the unmodified simulator from [atommovr](https://github.com/bernienlab/atommovr) (commit `cca2553`, MIT) with the paper's timing, and the target is any reduction in mean simulated time against BCv2, the repository's newest benchmarked algorithm, with every array filled and no extra loss under noise. One planning call, then three fresh 20-minute Codex sessions: two plain and one with the saved planning note. See [the frozen contract](brain/objective.md), [selection protocol](brain/protocol.md), [upstream source and license](vendor/) and [recorded model runner](research/trials.py). The `study-start` tag fixes the starting code and evaluator. Selection uses the 10 development arrays only; the 50 reserved arrays are scored once, after the candidates and the selection are committed.
 
-The candidate's `get_moves` runs in a separate `python -I` process that imports
-only the candidate's checkout and writes its moves as integers. A second
-process, which never imports candidate code, replays them on the vendored,
-hash-checked simulator. Returned configurations and success flags are ignored.
-`tests/test_evaluator.py` shows that none of these score: zeroing pickup time in
-the candidate's copy of the simulator, monkeypatching `move_atoms`, multi-site
-jumps built by bypassing `Move`'s constructor, negative-index wraparound, float
-coordinates, non-AOD rounds, a crashing submission, and claimed-but-unreached
-targets. Sealed shots come from a secret seed committed by SHA-256 before the
-study and published after it.
+## Running the study
 
-**Known gap (reported, not prevented):** the simulator does not limit how many
-AOD tones run at once, model trap depth falling as tones are added, or model
-heating while atoms are held in moving tweezers. A solution can be legal in the
-simulator and doubtful in a lab. Results report maximum tones per axis and
-atom-steps so a reader can judge.
+The runner needs Windows or macOS/Linux with Codex CLI signed in (`codex login`). On Windows, `run_setup.cmd` creates `.venv`, installs the packages, fetches the reading packet, runs the checks and reports whether Codex is signed in. Use the `.venv` Python for every command below.
+
+1. Check the agent setup: `python research/trials.py --smoke` (one short Codex request; it must print `SMOKE TEST PASS`).
+2. Write the model and reasoning effort on the first two lines of `brain/protocol.md`, then commit, tag and push: `git commit -am "Freeze model and reasoning effort"`, `git tag study-start`, `git push --follow-tags`.
+3. Run the trials: `python research/trials.py --model MODEL --effort EFFORT`. It takes a little over an hour and must not be interrupted; keep the computer awake. Session workspaces go to `~/tweezer-sort-sessions`, outside this repository.
+4. Read `runs/*/reply.txt` and `runs/*/audit.json`, then `python research/select.py`, and commit everything it lists as "Freeze three model outputs and select implementation on development data".
+5. `python research/final.py`, then `python verify.py`.
+6. Write two or three sentences on what the selected `candidate.py` changes in `docs/notes/selected-change.md`, run `python docs/build_docs.py`, read both guides, and commit and push as "Publish verified run records, student guides and offline replay".
+
+## Contribution
+
+The course materials, evaluator and runner were prepared with AI assistance. The selected implementation, if any session passes, is a saved foundation-model response. This repository adds a teaching application and evaluator to a pinned external library. The simulator does not limit how many deflector tones run at once and does not model trap depth or heating, so a time measured here is a simulated rearrangement time, not a lab result. The arrays cover one size and loading fraction.

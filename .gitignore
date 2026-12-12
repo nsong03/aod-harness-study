@@ -10,11 +10,5 @@ __pycache__/
 refs/packet/*.pdf
 refs/packet/*.txt
 
-# machine-specific setup output (add a copy to runs/ by hand if you want it in the record)
+# machine-specific setup output
 setup_log.txt
-smoke_test_log.txt
-smoke_test_result.json
-smoke_test_stream.jsonl
-
-# the sealed seed is published only after every campaign has been scored
-evaluator/SEALED_SEED.local

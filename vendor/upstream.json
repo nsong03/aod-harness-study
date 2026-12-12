@@ -1,0 +1,9 @@
+{
+  "package": "atommovr",
+  "repository": "https://github.com/bernienlab/atommovr",
+  "commit": "cca2553985bb9d81b19cae9b83074df4816502f9",
+  "license": "MIT (vendor/atommovr-cca2553/LICENSE)",
+  "omitted": ["data/ (paper figure data, 56 MB)"],
+  "package_sha256": "959e9207bd42efa69f24447d3f077d60d6f1ec2e672f0a8349902c6019dab9cc",
+  "package_sha256_method": "sha256 over sorted atommovr/**/*.py: relative path then contents with CRLF normalised to LF"
+}

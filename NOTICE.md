@@ -1,0 +1,1 @@
+This course application extends atommovr (bernienlab) at commit cca2553. The unmodified upstream source, minus its 56 MB paper-data folder, and its MIT license are in vendor/atommovr-cca2553/. The repository URL, commit and package hash are in vendor/upstream.json. The starting policy calls atommovr's BCv2 unchanged. It is a course baseline, not a reported upstream defect.

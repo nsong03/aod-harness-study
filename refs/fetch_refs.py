@@ -2,8 +2,8 @@
 
   python refs/fetch_refs.py
 
-Run once on the machine that will host the campaigns. Both arms receive exactly
-these files (copied into each workspace's refs/ by campaigns/new_campaign.py).
+Run once on the machine that runs the trials. Every session receives the same
+plain-text files (copied into each workspace's refs/ by research/trials.py).
 Text extraction uses pypdf (pip install pypdf); without it only PDFs are saved.
 """
 
@@ -76,7 +76,7 @@ def main() -> int:
                       "txt": txt.name if txt.exists() else None,
                       "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest()})
     (OUT / "INDEX.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
-    lines = ["# Reading packet (identical for every campaign)\n"]
+    lines = ["# Reading packet (identical for every session)\n"]
     for e in index:
         lines.append(f"- `{e['pdf']}`" + (f" / `{e['txt']}`" if e["txt"] else "") + f": {e['title']}. arXiv:{e['arxiv']}")
     (OUT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

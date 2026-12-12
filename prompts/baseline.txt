@@ -1,1 +1,0 @@
-Complete the task described in TASK.md in this directory. Work autonomously: no one is available to answer questions, so make reasonable decisions and keep going. You have {MINUTES} minutes of wall-clock time starting now, and the session will be stopped at the limit. Whatever submission.py returns at the end is scored.
