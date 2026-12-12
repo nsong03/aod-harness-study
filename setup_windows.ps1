@@ -1,8 +1,8 @@
 # One-time setup on Windows. Double-click run_setup.cmd, or in PowerShell:
 #   powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
 # Creates .venv with Python 3.11+, installs requirements, fetches the reading
-# packet, runs the tests and the worked example, and reports on Codex CLI
-# (with a one-request smoke test if it is signed in). Everything it prints is
+# packet, and runs the tests and the worked example. The recorded sessions ran in
+# the Codex desktop app, which needs no setup here. Everything this prints is
 # also written to setup_log.txt.
 
 $ErrorActionPreference = "Continue"
@@ -99,55 +99,5 @@ $env:PYTHONUTF8 = "1"
 $rc = Run $py @("-m", "pytest", "-q", "tests")
 $rc2 = Run $py @("check_example.py")
 if ($rc -eq 0) { $rc = $rc2 }
-
-# ---------------------------------------------------------------- 5. Codex CLI
-Log "`n== 5. Codex CLI"
-function Show([string]$name) {
-    $c = @(Get-Command $name -All -ErrorAction SilentlyContinue)
-    if ($c.Count -eq 0) { Log "  $name : not found" } else { $c | ForEach-Object { Log "  $name : $($_.Source)" } }
-}
-Show "codex"; Show "node"; Show "npm"
-$codexPath = $null
-$c = Get-Command codex -ErrorAction SilentlyContinue
-if ($c) { $codexPath = $c.Source }
-if (-not $codexPath -and (Test-Path "$env:APPDATA\npm\codex.cmd")) { $codexPath = "$env:APPDATA\npm\codex.cmd" }
-if (-not $codexPath) {
-    # a real npm sits next to node.exe; ignore other npm scripts on PATH
-    $npmCmd = $null
-    $node = Get-Command node.exe -ErrorAction SilentlyContinue
-    if ($node) { $cand = Join-Path (Split-Path $node.Source) "npm.cmd"; if (Test-Path $cand) { $npmCmd = $cand } }
-    if (-not $npmCmd -and (Test-Path "$env:ProgramFiles\nodejs\npm.cmd")) { $npmCmd = "$env:ProgramFiles\nodejs\npm.cmd" }
-    if ($npmCmd) {
-        Run $npmCmd @("install", "-g", "@openai/codex") | Out-Null
-        foreach ($cand in "$env:APPDATA\npm\codex.cmd", (Join-Path (Split-Path $npmCmd) "codex.cmd")) {
-            if (Test-Path $cand) { $codexPath = $cand; break }
-        }
-    } else {
-        Log "Node.js (node.exe + npm.cmd) not found, so Codex CLI cannot be installed with npm."
-        Log "Codex executables already on this machine (from the Codex app, if any):"
-        foreach ($d in "$env:LOCALAPPDATA\Programs", "$env:LOCALAPPDATA\OpenAI", "$env:ProgramFiles", "$env:USERPROFILE\.codex") {
-            Get-ChildItem -Path $d -Filter "codex*.exe" -Recurse -Depth 4 -ErrorAction SilentlyContinue |
-                Select-Object -First 5 | ForEach-Object { Log "  $($_.FullName)" }
-        }
-        Get-AppxPackage -Name "*codex*" -ErrorAction SilentlyContinue | ForEach-Object { Log "  Store app: $($_.Name) $($_.Version)" }
-    }
-}
-$loggedIn = $false
-if ($codexPath) {
-    Log "codex: $codexPath"
-    Run $codexPath @("--version") | Out-Null
-    $st = (& $codexPath login status 2>&1 | Out-String).Trim()
-    Log ">> codex login status`n$st"
-    $loggedIn = $st -match "Logged in"
-} else { Log "codex not available yet" }
-
-# ---------------------------------------------------------------- 6. Agent smoke test
-Log "`n== 6. Codex smoke test (one short request: write a file, run the study Python)"
-if ($loggedIn) {
-    Run $py @("research\trials.py", "--smoke") | Out-Null
-} else { Log "skipped: codex is not logged in (run: codex login, then: .venv\Scripts\python research\trials.py --smoke)" }
-foreach ($f in "$env:USERPROFILE\.codex\AGENTS.md", "$env:USERPROFILE\.claude\CLAUDE.md") {
-    if (Test-Path $f) { Log "NOTE: global instruction file $f exists (the runner passes --ignore-user-config, but check it)" }
-}
 
 Log "`nSETUP FINISHED $(Get-Date -Format o) (tests and example exit code $rc)"

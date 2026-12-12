@@ -1,3 +1,3 @@
-Study not run yet. candidate.py is a copy of the starting policy (BCv2).
+Study complete. Seven Codex sessions ran on 12 December 2026 (UTC); their solvers and session logs are in runs/, the rescore in research/sessions.json and the post-hoc sweep in research/landscape.json. candidate.py is study 5's solver.
 
-Next: run python research/trials.py --smoke, set Model and Reasoning effort at the top of brain/protocol.md, commit, tag study-start, then run python research/trials.py --model MODEL --effort EFFORT (README, Running the study).
+To check everything: python verify.py. To rebuild the documents: python docs/build_docs.py.

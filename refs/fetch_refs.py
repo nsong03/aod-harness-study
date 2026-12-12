@@ -2,8 +2,8 @@
 
   python refs/fetch_refs.py
 
-Run once on the machine that runs the trials. Every session receives the same
-plain-text files (copied into each workspace's refs/ by research/trials.py).
+Run once (setup_windows.ps1 does). Every session copy of the repository held the
+same plain-text files in refs/packet/.
 Text extraction uses pypdf (pip install pypdf); without it only PDFs are saved.
 """
 

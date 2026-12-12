@@ -1,6 +1,13 @@
 """Reproduce every saved score without network access or a model account.
 
-  python verify.py
+  python verify.py              (several minutes)
+  python verify.py --landscape  (also re-runs the 24-setting sweep, about 10 more minutes)
+
+Checks the vendored atommovr against its pinned hash, runs the worked example, then
+rescores BCv2 and each session's saved solver (runs/study-N/candidate.py) on the 10
+practice arrays and the 50 held-out arrays with score.py, and fails if any official
+result differs from research/sessions.json. Also checks that candidate.py is the
+selected session's file, unchanged.
 """
 
 import hashlib
@@ -12,14 +19,15 @@ from pathlib import Path
 from check_example import check
 
 ROOT = Path(__file__).resolve().parent
+SELECTED = "5"
 
 
 def score(path, dev=False):
     cmd = [sys.executable, "score.py", str(path)] + (["--dev"] if dev else [])
     proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
                           errors="replace", timeout=1800)
-    data = json.loads(proc.stdout)
-    assert proc.returncode == (0 if data["passed"] else 1)
+    data = json.loads(proc.stdout.splitlines()[0])
+    assert proc.returncode == (0 if data["passed"] else 1), path
     return data
 
 
@@ -39,24 +47,36 @@ if __name__ == "__main__":
     upstream = json.loads((ROOT / "vendor" / "upstream.json").read_text(encoding="utf-8"))
     assert vendored_hash() == upstream["package_sha256"], "vendored atommovr differs from vendor/upstream.json"
     check()
-    results = ROOT / "research" / "results.json"
-    if not results.exists():
-        base = score("baseline.py", dev=True)
-        assert base["reduction_pct"] == 0.0 and not base["passed"]
-        print("Vendored atommovr matches its pinned hash; worked example and BCv2 self-check reproduce.")
-        print("No recorded runs yet (research/results.json is written by research/final.py).")
-        raise SystemExit(0)
-    record = json.loads(results.read_text(encoding="utf-8"))
-    assert score("baseline.py") == record["baseline"]
-    for row in record["trials"]:
-        file = ROOT / "runs" / row["run"] / "candidate.py"
-        if not file.exists():
-            assert row["development"] is None and row["final"] is None, row["run"]
-            continue
-        assert score(file, True) == row["development"], row["run"]
-        assert score(file) == row["final"], row["run"]
-    if record["selected"] != "baseline":
-        assert (ROOT / "candidate.py").read_bytes() == (ROOT / "runs" / record["selected"] / "candidate.py").read_bytes()
-    assert score("candidate.py") == record["result"]
-    print(f"Reproduced the starting policy, {len(record['trials'])} session entries and the selected result.")
-    print("Selected candidate meets the frozen target:", record["result"]["passed"])
+    record = json.loads((ROOT / "research" / "sessions.json").read_text(encoding="utf-8"))
+    for panel, dev in (("dev", True), ("final", False)):
+        assert score("baseline.py", dev) == record["bcv2"][panel]["official"], f"BCv2 {panel}"
+    print("BCv2 reproduces on both panels.")
+    for k, entry in record["studies"].items():
+        file = ROOT / "runs" / f"study-{k}" / "candidate.py"
+        for panel, dev in (("dev", True), ("final", False)):
+            assert score(file, dev) == entry[panel]["official"], f"study {k} {panel}"
+        o = entry["final"]["official"]
+        print(f"study {k}: practice {entry['dev']['official']['reduction_pct']}%, held-out {o['reduction_pct']}%, "
+              f"passed={o['passed']} (reproduced)")
+    assert (ROOT / "candidate.py").read_bytes() == (ROOT / "runs" / f"study-{SELECTED}" / "candidate.py").read_bytes()
+    assert score("candidate.py") == record["studies"][SELECTED]["final"]["official"]
+    print(f"candidate.py is study {SELECTED}'s solver, unchanged, and reproduces.")
+    if "--landscape" in sys.argv:
+        saved = json.loads((ROOT / "research" / "landscape.json").read_text(encoding="utf-8"))
+        sys.path.insert(0, str(ROOT))
+        import tempfile
+
+        import evaluate as E
+        from research.landscape import TEMPLATE
+        from study_eval import panels as P
+
+        panels = {"dev": P.make_panel("dev"), "final": P.make_panel("final")}
+        refs = {n: E.reference(p) for n, p in panels.items()}
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "policy.py"
+            for row in saved:
+                f.write_text(TEMPLATE.format(bf=row["batch_fractions"], compress=row["compress"]), encoding="utf-8")
+                for n, p in panels.items():
+                    assert E.summarize(E.replay(p, E.emit(f, p)), refs[n]) == row[n], (row["batch_fractions"], n)
+        print(f"All {len(saved)} sweep settings reproduce.")
+    print("Every saved result reproduces.")
