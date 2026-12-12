@@ -12,3 +12,12 @@ refs/packet/*.txt
 
 # machine-specific setup output
 setup_log.txt
+
+# LaTeX build files
+docs/latex/*.aux
+docs/latex/*.log
+docs/latex/*.out
+docs/latex/*.fls
+docs/latex/*.fdb_latexmk
+docs/latex/*.synctex.gz
+docs/latex/*.pdf

@@ -1,0 +1,12 @@
+Updated [candidate.py](C:/Users/USER/Documents/aod-harness-study-5/candidate.py) to:
+
+- Tune BCv2 batch fractions to `[0.3, 0.4]`.
+- Apply conservative compression across the complete move schedule.
+
+Final dev score:
+
+```json
+{"mean_ms":48.5928,"bcv2_mean_ms":57.7605,"reduction_pct":15.87,"correct":10,"fill":0.94787,"bcv2_fill":0.94208,"passed":true}
+```
+
+Validation: `check_example.py` passed; all 10 evaluator tests passed.

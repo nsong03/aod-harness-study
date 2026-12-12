@@ -1,6 +1,6 @@
 # Session records
 
-Each folder holds the `candidate.py` one Codex session left in its copy of the repository (the file that was scored) and `session.md`, the complete session converted from the Codex desktop app's own log by `research/codex_logs.py`: the prompt, every message from Codex and every command it ran, with long outputs shortened. The prompts themselves are in [`prompts/`](../prompts/). All sessions used gpt-5.6-luna at high reasoning effort and received no follow-up.
+Each folder holds the `candidate.py` one Codex session left in its copy of the repository (the file that was scored), `prompt.txt` (the exact prompt), `reply.txt` (Codex's final message), `call.json` (model, reasoning effort, times, tool calls and reported tokens) and `session.md`, the complete session converted from the Codex desktop app's own log by `research/codex_logs.py`: the prompt, every message from Codex and every command it ran, with long outputs shortened. The prompts themselves are in [`prompts/`](../prompts/). All sessions used gpt-5.6-luna at high reasoning effort and received no follow-up.
 
 The shared chat pages of studies 5 to 7 were captured while those sessions were still running and stop after the first lines; `session.md` is the complete record for every study.
 

@@ -1,0 +1,11 @@
+Implemented [candidate.py](C:\Users\USER\Documents\aod-harness-study-3\candidate.py) to compress BCv2’s full move schedule using the existing conservative AOD compressor.
+
+Latest dev check:
+
+```json
+{"bcv2_mean_ms":57.7605,"mean_ms":53.3318,"reduction_pct":7.67,"bcv2_fill":0.94208,"fill":0.94428,"correct":10,"slow_shots":0,"passed":true}
+```
+
+Single-shot check also filled the target: 56.37 ms vs. BCv2’s 63.95 ms.
+
+Next step would be held-out/final-panel scoring if available.

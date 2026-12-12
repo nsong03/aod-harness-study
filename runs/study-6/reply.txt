@@ -1,0 +1,11 @@
+Implemented and verified [candidate.py](C:\Users\USER\Documents\aod-harness-study-6\candidate.py).
+
+Changed BCv2 batching from `[0.8, 0.8]` to `[0.5, 0.6]`, reducing fixed AOD overhead while preserving valid moves.
+
+Latest dev result:
+
+```json
+{"mean_ms":52.8112,"bcv2_mean_ms":57.7605,"reduction_pct":8.57,"fill":0.94318,"bcv2_fill":0.94208,"correct":10,"slow_shots":0,"passed":true}
+```
+
+Also confirmed deterministic output, successful compilation, and the worked example. A next improvement would be a genuine net_fly-style aperture batching solver.

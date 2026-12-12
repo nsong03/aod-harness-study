@@ -4,9 +4,11 @@
 
 The Codex app keeps one log per session under ~/.codex/sessions/YYYY/MM/DD/. Each log
 names its workspace folder (aod-harness-study-N), which identifies the study. For every
-log this writes runs/study-N/session.md (the prompt, every assistant message and every
-command, with long outputs shortened) and adds a row to research/codex_sessions.json
-(model, reasoning effort, start and end time, tool calls and reported token usage).
+log this writes, in runs/study-N/: session.md (the prompt, every assistant message and
+every command, with long outputs shortened), prompt.txt (the exact prompt, from prompts/),
+reply.txt (Codex's final message) and call.json (model, reasoning effort, start and end
+time, tool calls and reported token usage), and adds the same row to
+research/codex_sessions.json.
 Account identifiers, system instructions and environment details are left out.
 """
 
@@ -87,8 +89,16 @@ def convert(path: Path) -> dict:
             f"{row['output_tokens']:,} output tokens ({row['reasoning_output_tokens']:,} reasoning).\n\n"
             "Converted from the app's own session log by research/codex_logs.py. Tool calls longer than "
             f"{CALL_CHARS:,} characters and outputs longer than {OUTPUT_CHARS:,} characters are shortened.\n")
-    dest = ROOT / "runs" / f"study-{study}" / "session.md"
-    dest.write_text(head + "".join(out), encoding="utf-8")
+    run = ROOT / "runs" / f"study-{study}"
+    (run / "session.md").write_text(head + "".join(out), encoding="utf-8")
+    replies = [text_of(e["payload"].get("content", [])) for e in events if e["type"] == "response_item"
+               and e["payload"].get("type") == "message" and e["payload"].get("role") == "assistant"]
+    (run / "reply.txt").write_text((replies[-1] if replies else "").strip() + "\n", encoding="utf-8")
+    (run / "call.json").write_text(json.dumps(row, indent=1) + "\n", encoding="utf-8")
+    record = ROOT / "research" / "sessions.json"
+    if record.exists():
+        arm = json.loads(record.read_text(encoding="utf-8"))["studies"][str(study)]["prompt"]
+        (run / "prompt.txt").write_text((ROOT / "prompts" / f"{arm}.md").read_text(encoding="utf-8"), encoding="utf-8")
     return row
 
 

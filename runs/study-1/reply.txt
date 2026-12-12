@@ -1,0 +1,9 @@
+Updated [candidate.py](C:\Users\USER\Documents\aod-harness-study-1\candidate.py) to use `BCv2(batch_fractions=[0.525, 0.525])`, reducing transport rounds while preserving noisy fill.
+
+Latest dev check:
+
+```json
+{"bcv2_fill":0.94208,"bcv2_mean_ms":57.7605,"bcv2_mean_rounds":132.2,"correct":10,"fill":0.94669,"mean_ms":53.3357,"mean_rounds":122.6,"reduction_pct":7.66,"slow_shots":0,"passed":true}
+```
+
+`candidate.py` also passes compilation. Next, I’d test asymmetric batch fractions for additional held-out robustness.

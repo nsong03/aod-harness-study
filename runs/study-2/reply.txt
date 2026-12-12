@@ -1,0 +1,11 @@
+Changed [candidate.py](C:\Users\USER\Documents\aod-harness-study-2\candidate.py) to use `BCv2(batch_fractions=[0.4, 0.4])`, reducing prebalance batch size and timed overhead.
+
+Latest dev check:
+
+```json
+{"bcv2_fill":0.94208,"bcv2_mean_ms":57.7605,"correct":10,"fill":0.94118,"mean_ms":52.5544,"mean_rounds":120.5,"passed":true,"reduction_pct":9.01,"slow_shots":0}
+```
+
+Representative array 3: 59.24 ms vs BCv2’s 63.95 ms. Syntax validation passed.
+
+Next: run held-out/final scoring when available.

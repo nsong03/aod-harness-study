@@ -1,0 +1,11 @@
+Implemented and verified [candidate.py](<C:\Users\USER\Documents\aod-harness-study-7\candidate.py>).
+
+The solver keeps BCv2’s plan, then fuses up to five adjacent rounds when the combined AOD move is legal and exactly preserves noiseless occupancy.
+
+Latest dev check:
+
+```json
+{"mean_ms":55.843,"bcv2_mean_ms":57.7605,"reduction_pct":3.32,"correct":10,"fill":0.9407,"bcv2_fill":0.94208,"passed":true}
+```
+
+Determinism and syntax checks also passed.

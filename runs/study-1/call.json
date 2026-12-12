@@ -1,0 +1,15 @@
+{
+ "study": 1,
+ "model": "gpt-5.6-luna",
+ "effort": "high",
+ "app": "Codex Desktop",
+ "cli_version": "0.174.0-alpha.17",
+ "start_utc": "2026-12-12T02:58:42.851Z",
+ "end_utc": "2026-12-12T03:05:10.184Z",
+ "minutes": 6.46,
+ "tool_calls": 20,
+ "input_tokens": 1141717,
+ "cached_input_tokens": 1079808,
+ "output_tokens": 6916,
+ "reasoning_output_tokens": 2731
+}

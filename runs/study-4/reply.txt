@@ -1,0 +1,12 @@
+Updated [candidate.py](C:\Users\USER\Documents\aod-harness-study-4\candidate.py:22) to use BCv2 batch fractions `[0.5, 0.6]`.
+
+Final dev score:
+
+- Mean time: 52.8112 ms
+- BCv2: 57.7605 ms
+- Reduction: 8.57%
+- Correct: 10/10
+- Noisy fill: 0.94318 vs 0.94208
+- Passed: `true`
+
+`check_example.py` also passed.

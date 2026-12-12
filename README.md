@@ -47,7 +47,8 @@ The session copies had the held-out panel deleted, but Codex's default sandbox c
 - `research/landscape.py` → `research/landscape.json`: a sweep of the two settings the sessions used, run afterwards as analysis.
 - `research/fresh_check.py` → `research/fresh.json`: all seven solvers on 50 fresh arrays drawn after the study.
 - `research/attack_demo.py` → `research/attack.json`, `research/attack/memorized_candidate.py`: the held-out leak and a memorizing solver (a demonstration, never a candidate).
-- `docs/build_docs.py`: fills both documents from those files and renders the PDFs.
+- `docs/latex/project-guide.tex`, `docs/latex/experiment-record.tex`: the report sources (edit these; compile each with `pdflatex`, twice). The PDFs in `docs/` are built from them.
+- `docs/build_docs.py`: refreshes the Markdown copies in `docs/` and the finding above from the result files.
 - `study_eval/`, `evaluate.py`, `score.py`: the frozen evaluator. `vendor/`: the pinned atommovr source and its license.
 
 ## Contribution

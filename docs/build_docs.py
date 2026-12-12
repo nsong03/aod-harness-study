@@ -1,18 +1,20 @@
-"""Fill the Project Guide and Experiment Record from the saved records and render PDFs.
+"""Fill the Markdown copies of the Project Guide and Experiment Record from the saved records.
 
-  python docs/build_docs.py          (needs: pip install reportlab)
+  python docs/build_docs.py
+
+The PDFs are compiled from the hand-editable LaTeX sources in docs/latex/
+(`pdflatex project-guide.tex`, run twice); this script only refreshes docs/*.md and the
+README finding from the result files, so check its numbers against the .tex after a rescore.
 
 Reads research/sessions.json (the independent rescore of every session's solver),
 research/landscape.json (the post-hoc sweep of the two levers the sessions used),
 research/codex_sessions.json (model, time and usage from the Codex session logs) and
-prompts/*.md. Writes docs/project-guide.{md,pdf} and docs/experiment-record.{md,pdf}
-and puts the finding into the README introduction. Every number in the documents is
-computed here from those files.
+prompts/*.md. Writes docs/project-guide.md and docs/experiment-record.md and puts the
+finding into the README introduction. Every number in those files is computed here.
 """
 
 from __future__ import annotations
 
-import datetime as dt
 import json
 import re
 import sys
@@ -304,272 +306,6 @@ def try_it() -> str:
             f"rounds and {1e3 * rc['time_s']:.2f} ms and {'fills' if rc['correct'] else 'does not fill'} the target.")
 
 
-# ---------------------------------------------------------------------------
-# PDF rendering (ReportLab), matching the course examples' layout
-# ---------------------------------------------------------------------------
-
-FONT_CANDIDATES = {
-    # Helvetica / Times / Courier look-alikes, embedded so every viewer shows every glyph (e.g. the micro sign)
-    "sans": ["/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", "C:/Windows/Fonts/arial.ttf",
-             "/Library/Fonts/Arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf"],
-    "sans-bold": ["/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", "C:/Windows/Fonts/arialbd.ttf",
-                  "/Library/Fonts/Arial Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"],
-    "serif-bold": ["/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", "C:/Windows/Fonts/timesbd.ttf",
-                   "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf"],
-    "serif-italic": ["/usr/share/fonts/truetype/liberation/LiberationSerif-Italic.ttf", "C:/Windows/Fonts/timesi.ttf",
-                     "/System/Library/Fonts/Supplemental/Times New Roman Italic.ttf"],
-    "mono": ["/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf", "C:/Windows/Fonts/cour.ttf",
-             "/System/Library/Fonts/Supplemental/Courier New.ttf"],
-}
-STANDARD = {"sans": "Helvetica", "sans-bold": "Helvetica-Bold", "serif-bold": "Times-Bold",
-            "serif-italic": "Times-Italic", "mono": "Courier"}
-
-
-def embed_fonts() -> dict:
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-
-    names = {}
-    for role, paths in FONT_CANDIDATES.items():
-        found = next((p for p in paths if Path(p).exists()), None)
-        if found is None:
-            names[role] = STANDARD[role]
-            continue
-        name = f"TS-{role}"
-        if name not in pdfmetrics.getRegisteredFontNames():
-            pdfmetrics.registerFont(TTFont(name, found))
-        names[role] = name
-    if names["sans"].startswith("TS-"):
-        from reportlab.lib.fonts import addMapping
-        addMapping(names["sans"], 0, 0, names["sans"])
-        addMapping(names["sans"], 1, 0, names["sans-bold"])
-        addMapping(names["sans"], 0, 1, names["sans"])
-        addMapping(names["sans"], 1, 1, names["sans-bold"])
-    return names
-
-
-def render_pdf(md: str, out: Path, doc_label: str) -> None:
-    from reportlab.lib import colors
-    from reportlab.lib.pagesizes import letter
-    from reportlab.lib.styles import ParagraphStyle
-    from reportlab.pdfbase.pdfmetrics import stringWidth
-    from reportlab.pdfgen import canvas as rl_canvas
-    from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, KeepTogether, PageBreak,
-                                    PageTemplate, Paragraph, Spacer, Table, TableStyle)
-
-    F = embed_fonts()
-    TEAL = colors.HexColor("#086863")
-    INK = colors.HexColor("#1f2933")
-    GREY = colors.HexColor("#6b7280")
-    TRACK = colors.HexColor("#dce8e6")
-    SOFT = colors.HexColor("#8fbcb7")
-    date = dt.date.today().strftime("%d %b %Y").upper()
-    WIDTH = 512
-
-    st = {
-        "title": ParagraphStyle("title", fontName=F["serif-bold"], fontSize=26, leading=30, textColor=INK, spaceBefore=6, spaceAfter=10),
-        "tag": ParagraphStyle("tag", fontName=F["serif-italic"], fontSize=11, leading=14, textColor=INK, leftIndent=14, spaceAfter=8),
-        "h2": ParagraphStyle("h2", fontName=F["sans-bold"], fontSize=11, leading=14, textColor=TEAL, spaceBefore=9, spaceAfter=3, keepWithNext=1),
-        "body": ParagraphStyle("body", fontName=F["sans"], fontSize=9, leading=12.6, textColor=INK, spaceAfter=5),
-        "bullet": ParagraphStyle("bullet", fontName=F["sans"], fontSize=9, leading=12.6, textColor=INK, spaceAfter=3,
-                                 leftIndent=12, bulletIndent=2),
-        "quote": ParagraphStyle("quote", fontName=F["serif-italic"], fontSize=10, leading=13, textColor=INK, leftIndent=14, spaceAfter=5),
-        "code": ParagraphStyle("code", fontName=F["mono"], fontSize=7.5, leading=10, textColor=GREY, spaceBefore=2, spaceAfter=6),
-        "links": ParagraphStyle("links", fontName=F["sans"], fontSize=8.5, leading=12, textColor=TEAL, spaceBefore=6),
-        "cell": ParagraphStyle("cell", fontName=F["sans"], fontSize=7.8, leading=9.6, textColor=INK),
-        "head": ParagraphStyle("head", fontName=F["sans"], fontSize=7.8, leading=9.6, textColor=GREY),
-    }
-
-    def clean(s: str) -> str:
-        for a, c in {"≤": "<=", "≥": ">=", "−": "-", "→": "->", "≈": "~"}.items():
-            s = s.replace(a, c)
-        return s
-
-    def inline(s: str) -> str:
-        s = clean(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" color="#086863"><u>\1</u></a>', s)
-        s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
-        s = re.sub(r"`([^`]+)`", r'<font name="' + F["mono"] + r'" size="8">\1</font>', s)
-        return s
-
-    def plain_len(s: str) -> float:
-        s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
-        return stringWidth(clean(s), F["sans"], 7.8)
-
-    class Bars(Flowable):
-        """Horizontal bars, one value per row; more than five rows go in two columns."""
-
-        def __init__(self, items, unit=""):
-            super().__init__()
-            self.items, self.unit = items, unit
-            self.cols = 2 if len(items) > 5 else 1
-            self.rows = -(-len(items) // self.cols)
-            self.height = 13 * self.rows + 4
-
-        def wrap(self, w, h):
-            self.width = w
-            return w, self.height
-
-        def draw(self):
-            c = self.canv
-            vmax = max(val for _, val in self.items) or 1
-            colw = self.width / self.cols
-            lab, barw = (160, 230) if self.cols == 1 else (78, 128)
-            for i, (label, val) in enumerate(self.items):
-                x0 = colw * (i // self.rows)
-                y = self.height - 12 - 13 * (i % self.rows)
-                c.setFont(F["sans"], 8)
-                c.setFillColor(INK)
-                c.drawString(x0 + 2, y + 2, label)
-                c.setFillColor(TRACK)
-                c.rect(x0 + lab, y, barw, 9, stroke=0, fill=1)
-                c.setFillColor(TEAL)
-                c.rect(x0 + lab, y, barw * val / vmax, 9, stroke=0, fill=1)
-                c.setFont(F["sans-bold"], 8)
-                c.drawString(x0 + lab + barw + 6, y + 2, f"{val:,.2f}{self.unit}")
-
-    class Pairs(Flowable):
-        """Two bars per row (practice, held-out) with a legend."""
-
-        def __init__(self, items):
-            super().__init__()
-            self.items = items
-            self.height = 22 * len(items) + 22
-
-        def wrap(self, w, h):
-            self.width = w
-            return w, self.height
-
-        def draw(self):
-            c = self.canv
-            vmax = max(max(a, b) for _, a, b in self.items) or 1
-            top = self.height - 12
-            c.setFont(F["sans"], 7.5)
-            for j, (name, col) in enumerate((("10 practice arrays", SOFT), ("50 held-out arrays", TEAL))):
-                x = 160 + 120 * j
-                c.setFillColor(col)
-                c.rect(x, top, 8, 7, stroke=0, fill=1)
-                c.setFillColor(INK)
-                c.drawString(x + 12, top + 1, name)
-            for i, (label, a, bb) in enumerate(self.items):
-                y = top - 20 - 22 * i
-                c.setFont(F["sans"], 8)
-                c.setFillColor(INK)
-                c.drawString(2, y + 3, label)
-                for j, (val, col) in enumerate(((a, SOFT), (bb, TEAL))):
-                    yy = y + 8 - 9 * j
-                    c.setFillColor(col)
-                    c.rect(160, yy, 230 * max(val, 0) / vmax, 7.5, stroke=0, fill=1)
-                    c.setFont(F["sans-bold" if j else "sans"], 7.5)
-                    c.setFillColor(INK)
-                    c.drawString(160 + 230 * max(val, 0) / vmax + 4, yy + 1, f"{val:.2f}%")
-
-    story, lines, i, after_title = [], md.splitlines(), 0, False
-    while i < len(lines):
-        ln = lines[i].rstrip()
-        if not ln:
-            i += 1
-            continue
-        if ln == "---":
-            story.append(PageBreak())
-        elif ln.startswith("# "):
-            story.append(Paragraph(inline(ln[2:]), st["title"]))
-            after_title = True
-            i += 1
-            continue
-        elif ln.startswith("## "):
-            story.append(CondPageBreak(60))
-            story.append(Paragraph(inline(ln[3:]), st["h2"]))
-        elif ln.startswith("!bars "):
-            story.append(Bars(CHARTS[ln.split()[1]]))
-            story.append(Spacer(1, 4))
-        elif ln.startswith("!pairs "):
-            story.append(Pairs(CHARTS[ln.split()[1]]))
-            story.append(Spacer(1, 4))
-        elif ln.startswith("> "):
-            story.append(Paragraph(inline(ln[2:]), st["tag"] if after_title else st["quote"]))
-        elif ln.startswith("- "):
-            story.append(Paragraph(inline(ln[2:]), st["bullet"], bulletText="•"))
-        elif ln.startswith("|"):
-            rows = []
-            while i < len(lines) and lines[i].startswith("|"):
-                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
-                if not set("".join(cells)) <= set("-: "):
-                    rows.append(cells)
-                i += 1
-            ncol = len(rows[0])
-            need = [max(plain_len(r[c]) for r in rows) + 8 for c in range(ncol)]
-            floor = [min(n, 46) for n in need]
-            if sum(need) <= WIDTH:
-                widths = [n + (WIDTH - sum(need)) / ncol for n in need]
-            else:
-                spare = WIDTH - sum(floor)
-                extra = [n - f for n, f in zip(need, floor)]
-                widths = [f + spare * e / sum(extra) for f, e in zip(floor, extra)]
-            data = [[Paragraph(inline(c), st["head"] if r == 0 else st["cell"]) for c in row]
-                    for r, row in enumerate(rows)]
-            t = Table(data, colWidths=widths, hAlign="LEFT", repeatRows=1)
-            t.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.4, TRACK), ("TOPPADDING", (0, 0), (-1, -1), 3),
-                                   ("BOTTOMPADDING", (0, 0), (-1, -1), 3), ("LEFTPADDING", (0, 0), (-1, -1), 2),
-                                   ("RIGHTPADDING", (0, 0), (-1, -1), 4), ("VALIGN", (0, 0), (-1, -1), "TOP")]))
-            story.append(KeepTogether([t]) if len(rows) < 16 else t)
-            story.append(Spacer(1, 6))
-            after_title = False
-            continue
-        elif ln.startswith("~ "):
-            story.append(Paragraph(inline(ln[2:]), st["links"]))
-        elif ln.startswith("`") and ln.endswith("`") and ln.count("`") == 2:
-            story.append(Paragraph(inline(ln[1:-1]), st["code"]))
-        else:
-            story.append(Paragraph(inline(ln), st["body"]))
-        after_title = False
-        i += 1
-
-    # keep each section heading on the same page as the table or chart under it
-    glued = []
-    for fl in story:
-        prev = glued[-1] if glued else None
-        if (isinstance(prev, Paragraph) and prev.style.name == "h2"
-                and isinstance(fl, (Table, KeepTogether, Bars, Pairs))):
-            glued[-1] = KeepTogether([prev] + (list(fl._content) if isinstance(fl, KeepTogether) else [fl]))
-        else:
-            glued.append(fl)
-    story = glued
-
-    class NumberedCanvas(rl_canvas.Canvas):
-        def __init__(self, *a, **k):
-            super().__init__(*a, **k)
-            self._pages = []
-
-        def showPage(self):
-            self._pages.append(dict(self.__dict__))
-            self._startPage()
-
-        def save(self):
-            n = len(self._pages)
-            for state in self._pages:
-                self.__dict__.update(state)
-                self.setFont(F["sans-bold"], 7.5)
-                self.setFillColor(TEAL)
-                self.drawString(50, 752, "CSCI 4922 / 5922   /   EXTRA CREDIT PROJECT")
-                self.setFont(F["sans"], 7.5)
-                self.drawRightString(562, 752, date)
-                self.setStrokeColor(TRACK)
-                self.setLineWidth(0.6)
-                self.line(50, 46, 562, 46)
-                self.setFillColor(GREY)
-                self.drawString(50, 34, f"{TITLE}   /   {doc_label}")
-                self.drawRightString(562, 34, f"{self._pageNumber} / {n}")
-                super().showPage()
-            super().save()
-
-    doc = BaseDocTemplate(str(out), pagesize=letter, leftMargin=50, rightMargin=50, topMargin=70, bottomMargin=60,
-                          title=f"{TITLE} {doc_label.lower()}", author="Nathan Song")
-    doc.addPageTemplates([PageTemplate(id="p", frames=[Frame(50, 60, WIDTH, 662, id="f", leftPadding=0,
-                                                              rightPadding=0, topPadding=0, bottomPadding=0)])])
-    doc.build(story, canvasmaker=NumberedCanvas)
-
-
 def markdown_charts(md: str) -> str:
     """Replace the PDF chart directives with plain Markdown for the .md copies."""
     out = []
@@ -602,8 +338,7 @@ def main() -> int:
     for name, label in (("project-guide", "Project guide"), ("experiment-record", "Experiment record")):
         md = Template((DOCS / "templates" / f"{name}.md").read_text(encoding="utf-8")).substitute(v)
         (DOCS / f"{name}.md").write_text(markdown_charts(md), encoding="utf-8")
-        render_pdf(md, DOCS / f"{name}.pdf", label)
-        print(f"wrote docs/{name}.md and docs/{name}.pdf")
+        print(f"wrote docs/{name}.md")
     return 0
 
 
