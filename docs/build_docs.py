@@ -56,6 +56,7 @@ def gather() -> dict:
                    if ln.startswith("Reasoning effort:")), PENDING)
     any_call = plan_call or next((c for c in calls.values() if c), None)
     v = {
+        "finding": finding(res),
         "repo_url": REPO_URL,
         "objective": read(ROOT / "brain" / "objective.md", "").strip(),
         "model": (any_call or {}).get("model") or model,
@@ -123,6 +124,40 @@ def gather() -> dict:
                                "and 68.69 ms of simulated time; the next line shows the selected policy on the same "
                                "array [pending].")
     return v
+
+
+SESSION_NAMES = {"01-plain": "the first plain Codex session", "01-assisted": "the plan-assisted Codex session",
+                 "02-plain": "the second plain Codex session"}
+
+
+def finding(res: dict | None) -> str:
+    """The sentence after "I find that" in the guide's introduction and the README."""
+    if not res:
+        return "(TBD)."
+    r, sel = res["result"], res["selected"]
+    n, bcv2 = r["shots"], r["bcv2_mean_ms"]
+    if sel == "baseline":
+        return ("none of the three Codex sessions produced a solver that beat BCv2 on the 10 practice arrays, so BCv2 "
+                f"remains the best available algorithm; it averaged {bcv2:.2f} ms of simulated rearrangement time on "
+                f"the {n} held-out arrays.")
+    who = SESSION_NAMES.get(sel, sel)
+    if r["mean_ms"] is None:
+        return f"the solver from {who}, selected on the practice arrays, produced invalid moves on the {n} held-out arrays."
+    if r["passed"]:
+        return (f"the solver written in {who} fills the array in {r['mean_ms']:.2f} ms of simulated time on average "
+                f"over {n} held-out arrays, {r['reduction_pct']:.1f}% less than BCv2's {bcv2:.2f} ms, with every array "
+                "filled and no added atom loss.")
+    head = f"the solver written in {who} beat BCv2 on the practice arrays but not on the {n} held-out arrays: "
+    if r["correct"] < n:
+        why = f"it filled only {r['correct']} of {n} arrays."
+    elif r["slow_shots"]:
+        why = f"it exceeded the 10 s planning limit on {r['slow_shots']} arrays."
+    elif r["mean_ms"] < bcv2:
+        why = (f"it was faster ({r['mean_ms']:.2f} against {bcv2:.2f} ms) but lost more atoms under noise "
+               f"(mean fill {r['fill']:.4f} against {r['bcv2_fill']:.4f}).")
+    else:
+        why = f"it averaged {r['mean_ms']:.2f} ms against BCv2's {bcv2:.2f} ms."
+    return head + why
 
 
 def try_it(selected: str) -> str:
@@ -329,12 +364,12 @@ def render_pdf(md: str, out: Path, doc_label: str) -> None:
 
 
 def update_readme(v: dict) -> None:
-    """Put the one-paragraph result at the top of README.md (between the result markers)."""
+    """Put the finding sentence into the README introduction (between the result markers)."""
     readme = ROOT / "README.md"
     text = read(readme, "")
-    if "<!-- result -->" not in text or v["evidence"].startswith("[pending"):
+    if "<!-- result -->" not in text or v["finding"] == "(TBD).":
         return
-    sentence = v["evidence"]
+    sentence = v["finding"]
     new = re.sub(r"<!-- result -->.*?<!-- /result -->", lambda _: f"<!-- result -->{sentence}<!-- /result -->",
                  text, count=1, flags=re.S)
     readme.write_text(new, encoding="utf-8")

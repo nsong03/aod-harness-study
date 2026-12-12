@@ -1,6 +1,10 @@
 # Tweezer Sort
 
-Fill an atom array in less simulated time than atommovr's newest algorithm. <!-- result -->The three Codex sessions have not been run yet; the starting policy is BCv2 itself.<!-- /result -->
+A well-known problem in the neutral atom physics community is resorting atoms in real time using optical tweezers. Optical tweezers, which are tightly confined beams of laser light, trap atoms at the point of highest intensity using the optical dipole force. Tweezers are typically generated using acousto-optic deflectors (AODs), which impose a set of hardware constraints on possible atom movements. Mainly, tweezers made with AODs tend to suffer from optical aberration that worsens the faster a tweezer is moved. This produces a hard 'speed limit' on how fast atoms may be moved, limiting the processing time of devices such as neutral atom quantum computers. Additional constraints are added to possible moves. For example, a pair of AODs can only move a full N×M grid of tweezers at any given time, one tweezer at every crossing of a row tone and a column tone. In architectures involving large numbers of atoms, this limitation forces algorithms to carefully consider the potential to disturb neighboring atoms during resortment.
+
+I have worked on this problem from both the hardware and the algorithm side. At Berkeley, in Dan Stamper-Kurn's group, I co-invented a four-AOD tweezer design (the 3D-AODL, patent pending) that corrects the astigmatism a chirped AOD imposes on a moving tweezer. Since then I have written my own compaction solvers, in which every switch between a row move and a column move costs a newly programmed waveform.
+
+In this task, I test the performance of Codex using the atommovr repository. The atommovr repository provides benchmarks for the quality of a resortment algorithm, and also provides a good simulation environment for testing the performance of new algorithms. I find that <!-- result -->(TBD).<!-- /result -->
 
 [Project guide (PDF)](docs/project-guide.pdf) · [Experiment record (PDF)](docs/experiment-record.pdf) · [Every actual prompt and reply](runs/) · [Complete scores](research/results.json)
 
