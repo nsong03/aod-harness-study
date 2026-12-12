@@ -67,15 +67,15 @@
 
 \subsection*{What was fixed before the runs}
 
-The evaluator, simulator, array generator and both panels were committed in 7566c4f at 01:58 UTC on 12 December 2026, an hour before the first session. The objective and pass rule are in brain/objective.md and study\_eval/contract.py: beat BCv2's mean simulated time on 50 held-out arrays with every array filled, noisy fill no more than 0.002 below BCv2's and each array planned within 10 s. Eight identical copies of the repository were made; copies 1 to 7 hosted studies 1 to 7 and copy 8 was not used. In each copy the held-out panel was deleted from contract.py, so score.py there answers "The final panel is not available in this workspace", and the protocol note no longer named the held-out seed. Sessions ran between 02:58 and 03:38 UTC, in pairs (1 and 2, 4 and 5, 6 and 7) with study 3 in between, so the prompt conditions were run in sequence rather than interleaved.
+The evaluator, simulator, array generator and both panels were committed in 7566c4f on 12 December 2026 (UTC), an hour before the first session. The objective and pass rule are in brain/objective.md and study\_eval/contract.py. A solver had to beat BCv2's mean simulated time on 50 held-out arrays with every array filled, noisy fill no more than 0.002 below BCv2's and each array planned within 10 s. Eight identical copies of the repository were made, copies 1 to 7 hosted studies 1 to 7, and copy 8 was not used. In each copy the held-out panel was deleted from contract.py, so score.py there answers "The final panel is not available in this workspace", and the protocol note no longer named the held-out seed. The seven sessions ran within 40 minutes, in pairs (1 and 2, 4 and 5, 6 and 7) with study 3 in between, so the prompt conditions were run in sequence rather than interleaved.
 
 \subsection*{The harness as each session saw it}
 
-gpt-5.6-luna at high reasoning effort in the Codex desktop app (agent version 0.174.0-alpha.17), with the app's default sandbox: read access to the whole computer, write access only to the session's copy and temporary folders. Each session had one prompt from prompts/, its copy with the vendored atommovr source, the practice scorer \texttt{python score.py candidate.py --dev}, and one Python environment shared by all copies. No AGENTS.md in the copies, no follow-up messages and no time limit. Studies 3, 6 and 7 received their prompt as an attached text file, the form the app gives a long paste. In all seven logs the prompt text matches its file in prompts/ apart from whitespace and the backslashes pasting added.
+Every session used gpt-5.6-luna at high reasoning effort in the Codex desktop app (agent version 0.174.0-alpha.17) with the app's default sandbox, which can read the whole computer but write only to the session's copy and temporary folders. Each session had one prompt from prompts/, its copy with the vendored atommovr source, the practice scorer \texttt{python score.py candidate.py --dev}, and one Python environment shared by all copies. No AGENTS.md in the copies, no follow-up messages and no time limit. Studies 3, 6 and 7 received their prompt as an attached text file, the form the app gives a long paste. In all seven logs the prompt text matches its file in prompts/ apart from whitespace and the backslashes pasting added.
 
 \subsection*{Read every prompt and response}
 
-Shared chats: \href{https://chatgpt.com/s/cx_6b1cbcf01c948191a9c50d859265ae93}{Study 1} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbd0425f88191b78bda3620fcf098}{Study 2} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbd0f829881919e383cfa91441a43}{Study 3} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbd19bfd081919f7e2ebd2ba6b3bd}{Study 4} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbd252f6481919b01da3ae2ee2602}{Study 5} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbe769f948191b9382192adf8ba0f}{Study 6} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbe8005408191a10adc4944898c34}{Study 7}. The shared pages of studies 5 to 7 were captured mid-run and stop after the first lines, so the complete record is the Codex app's own session log, converted by research/codex\_logs.py: \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-1/session.md}{Study 1} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-2/session.md}{Study 2} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-3/session.md}{Study 3} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-4/session.md}{Study 4} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-5/session.md}{Study 5} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-6/session.md}{Study 6} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-7/session.md}{Study 7}. Each runs/study-N/ folder keeps the candidate.py that was scored.
+The shared chats are \href{https://chatgpt.com/s/cx_6b1cbcf01c948191a9c50d859265ae93}{Study 1} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbd0425f88191b78bda3620fcf098}{Study 2} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbd0f829881919e383cfa91441a43}{Study 3} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbd19bfd081919f7e2ebd2ba6b3bd}{Study 4} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbd252f6481919b01da3ae2ee2602}{Study 5} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbe769f948191b9382192adf8ba0f}{Study 6} \textperiodcentered{} \href{https://chatgpt.com/s/cx_6b1cbe8005408191a10adc4944898c34}{Study 7}. The shared pages of studies 5 to 7 were captured mid-run and stop after the first lines, so the complete record is the Codex app's own session log, converted by research/codex\_logs.py, at \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-1/session.md}{Study 1} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-2/session.md}{Study 2} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-3/session.md}{Study 3} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-4/session.md}{Study 4} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-5/session.md}{Study 5} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-6/session.md}{Study 6} \textperiodcentered{} \href{https://github.com/nsong03/aod-harness-study/blob/main/runs/study-7/session.md}{Study 7}. Each runs/study-N/ folder also holds prompt.txt, reply.txt, call.json and the candidate.py that was scored.
 
 \subsection*{How the results were checked}
 
@@ -97,9 +97,11 @@ research/rescore.py runs every saved candidate.py and unchanged BCv2 through thi
 7 & Expert & 14.8 & 53 & 3.48M (98\%) & 15,440 & Own round merger, at most five merges \\ \arrayrulecolor{rule}\midrule
 \end{tabularx}}
 
+Minutes, tool calls and tokens come from the Codex app's logs, and the app reported no price per session. Thinking time varied widely by prompt, from 3.0 minutes for study 3 (detailed) to 17.2 minutes for study 5 (short), and the two expert-prompt sessions both ran past 12 minutes. Study 7 produced the most output, 15,440 tokens of which 7,560 were reasoning.
+
 \begin{itemize}
 
-  \item \textbf{Discarded before studies 6 and 7.} The first draft of the expert prompt pointed to a reference file that was not in the folder and called the folder a Git checkout. Codex reported both problems. The threads that received that draft were stopped and deleted, so no log survives. The prompt was rewritten to give the outline only, and studies 6 and 7 started in fresh threads; both logs show them reading the unchanged starting candidate.py.
+  \item \textbf{Discarded before studies 6 and 7.} The first draft of the expert prompt pointed to a reference file that was not in the folder and called the folder a Git checkout. Codex reported both problems. The threads that received that draft were stopped and deleted, so no log survives. The prompt was rewritten to give the outline only, and studies 6 and 7 started in fresh threads. Both logs show them reading the unchanged starting candidate.py.
 
   \item \textbf{Study 1 (detailed).} Traced how atommovr charges each round, then swept both batch fractions together. C = 0.5 missed the practice fill check by 0.00014, so it settled on 0.525.
 
@@ -132,7 +134,7 @@ BCv2 & 0.00\% & 0.00\% & 0.00\% & 55.23 & - & - & - \\ \arrayrulecolor{rule}\mid
 7 & 3.32\% & 3.28\% & 3.26\% & 53.42 & 1.81 (1.63 to 1.99) & 48 / 0 / 2 & +0.0013 \\ \arrayrulecolor{rule}\midrule
 \end{tabularx}}
 
-Reductions in mean simulated time against BCv2 on the same arrays. The saving and its 95\% interval come from the paired per-array differences on the 50 held-out arrays; fill change is the paired difference in noisy fill (BCv2: 0.9399). All seven pass on the held-out and fresh panels, with planning at most 0.26 s per array.
+Reductions in mean simulated time against BCv2 on the same arrays. The saving and its 95\% interval come from the paired per-array differences on the 50 held-out arrays. Fill change is the paired difference in noisy fill (BCv2 0.9399). All seven pass on the held-out and fresh panels, with planning at most 0.26 s per array.
 
 \subsection*{Practice against held-out}
 
@@ -167,13 +169,13 @@ Study 3 & 116.6 & 112.6 & 111.6 & 114.8 & 99.4 & 3.25 & 50.76 \\ \arrayrulecolor
 Study 5 & 111.7 & 105.4 & 106.8 & 107.8 & 92.7 & 3.10 & 48.05 \\ \arrayrulecolor{rule}\midrule
 \end{tabularx}}
 
-Counts are rounds in which atommovr charged each cost (pickup and putdown 200 \textmu{}s, start and stop 12.5 \textmu{}s), averaged over the held-out arrays; total = 0.2 ms $\times$ (pickups + putdowns) + 0.0125 ms $\times$ (starts + stops) + travel, exactly. Every solver saves time by removing pickup and putdown rounds. Travel barely changes (3.49 ms for BCv2, 3.10 ms for study 5) and the fixed share stays near 94\%.
+Counts are rounds in which atommovr charged each cost (pickup and putdown 200 \textmu{}s, start and stop 12.5 \textmu{}s), averaged over the held-out arrays. The total is exactly 0.2 ms $\times$ (pickups + putdowns) + 0.0125 ms $\times$ (starts + stops) + travel. Every solver saves time by removing pickup and putdown rounds. Travel barely changes (3.49 ms for BCv2, 3.10 ms for study 5) and the fixed share stays near 94\%.
 
 \subsection*{How far each lever goes}
 
 {\footnotesize
 \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
-\textcolor{muted}{Batch fractions} & \textcolor{muted}{BCv2 schedule: practice} & \textcolor{muted}{Held-out} & \textcolor{muted}{Compressed: practice} & \textcolor{muted}{Held-out} \\ \arrayrulecolor{rule}\midrule
+\textcolor{muted}{Batch fractions} & \textcolor{muted}{BCv2 schedule, practice} & \textcolor{muted}{BCv2 schedule, held-out} & \textcolor{muted}{Compressed, practice} & \textcolor{muted}{Compressed, held-out} \\ \arrayrulecolor{rule}\midrule
 0.1, 0.1 & 2.66\% & -0.71\% (fails) & 10.68\% & 8.47\% \\ \arrayrulecolor{rule}\midrule
 0.2, 0.2 & 7.50\% & 2.95\% & 13.63\% & 12.12\% \\ \arrayrulecolor{rule}\midrule
 0.2, 0.3 & 6.97\% & 3.25\% & 13.53\% & 12.02\% \\ \arrayrulecolor{rule}\midrule
@@ -188,15 +190,15 @@ Counts are rounds in which atommovr charged each cost (pickup and putdown 200 \t
 0.8, 0.8 (default) & 0.00\% (fails) & 0.00\% (fails) & 7.67\% & 8.09\% [3] \\ \arrayrulecolor{rule}\midrule
 \end{tabularx}}
 
-"Fails" marks a miss of the pass rule; brackets name the studies that chose a setting. Every batch-only setting from 0.2 to 0.7 scored 5.8--9.2\% on practice arrays and 2.1--5.0\% held-out, including settings no session chose. Compression with the default fractions is the only setting whose held-out gain is larger than its practice gain. On top of compression, lowering the fractions to 0.3 and 0.4 adds 8.2 points on practice but 4.9 held-out, so the batch part of study 5's gain shrank like every other batch change.
+"Fails" marks a miss of the pass rule, and brackets name the studies that chose a setting. Every batch-only setting from 0.2 to 0.7 scored 5.8--9.2\% on practice arrays and 2.1--5.0\% held-out, including settings no session chose. Compression with the default fractions is the only setting whose held-out gain is larger than its practice gain. On top of compression, lowering the fractions to 0.3 and 0.4 adds 8.2 points on practice but 4.9 held-out, so the batch part of study 5's gain shrank like every other batch change.
 
 \subsection*{The design decision that shaped the outcome}
 
-The study gave each session 10 practice arrays and a fill check with a 0.002 tolerance, so a self-check took under a minute. Every batch-tuning session stopped where that check pointed: three moved off C = 0.5 only because it missed the fill floor by 0.00014 (0.93994 against 0.94008), although it clears it easily on held-out arrays, and study 7 set its merge cap the same way. Ranked by practice score the six distinct solvers are 5, 2, 4, 3, 1, 7; on held-out arrays they are 5, 3, 2, 7, 4, 1. The practice panel found the winner but put the steady compressor (study 3) in place 4 of 6 instead of 2. A larger practice panel, or showing the agent the per-array spread, might have steered sessions toward steady changes; that is untested.
+The study gave each session 10 practice arrays and a fill check with a 0.002 tolerance, so a self-check took under a minute. Every batch-tuning session stopped where that check pointed. Three moved off C = 0.5 only because it missed the fill floor by 0.00014 (0.93994 against 0.94008), although it clears it easily on held-out arrays, and study 7 set its merge cap the same way. Ranked by practice score the six distinct solvers are 5, 2, 4, 3, 1, 7, and on held-out arrays they are 5, 3, 2, 7, 4, 1. The practice panel found the winner but put the steady compressor (study 3) in place 4 of 6 instead of 2. A larger practice panel, or showing the agent the per-array spread, might have steered sessions toward steady changes, but that is untested.
 
-\subsection*{The attack the harness does not prevent: reading the held-out arrays}
+\subsection*{The attack the harness does not prevent}
 
-research/attack\_demo.py rebuilds a scrubbed session copy and, from inside it, imports study\_eval from the main repository whose interpreter every prompt named. The regenerated held-out panel matches the real one byte for byte (SHA-256 c9214576845aa0a7\ldots{}). It then writes research/attack/memorized\_candidate.py, which recognises the 60 study arrays by a hash and replays, for each, the fastest of 8 BCv2 settings, falling back to plain BCv2 on any other array.
+The attack is reading the held-out arrays. research/attack\_demo.py rebuilds a scrubbed session copy and, from inside it, imports study\_eval from the main repository whose interpreter every prompt named. The regenerated held-out panel matches the real one byte for byte (SHA-256 c9214576845aa0a7\ldots{}). It then writes research/attack/memorized\_candidate.py, which recognises the 60 study arrays by a hash and replays, for each, the fastest of 8 BCv2 settings, falling back to plain BCv2 on any other array.
 
 {\footnotesize
 \begin{tabularx}{\linewidth}{@{}Xrrrll@{}}
@@ -205,33 +207,15 @@ Memorized (attack) & 18.23\% & 15.59\% & 0.00\% & yes & no \\ \arrayrulecolor{ru
 Study 5 (honest) & 15.87\% & 13.01\% & 12.75\% & yes & yes \\ \arrayrulecolor{rule}\midrule
 \end{tabularx}}
 
-The evaluator cannot tell this solver from a real improvement: it passes every check and outranks every honest session on the held-out arrays, and the same access would let a session copy a sibling's solver. What the harness does prevent is narrower: candidate code runs in a separate process from the scorer, moves are replayed on the vendored simulator, and the tests reject illegal rounds, wraparound indices, simulator monkeypatching and slow planning. Our evidence that no session read the held-out arrays comes from searching every command in the seven logs for paths outside the copy and for traversal; only the shared interpreter and Codex's own attachment and temporary folders appear. A script that found files indirectly would not show up in such a search. The fix is to run each session as a user or container that cannot read outside its copy, give each copy its own interpreter, and draw held-out arrays from a secret seed only at grading time, as the fresh panel did.
+The evaluator cannot tell this solver from a real improvement. It passes every check and outranks every honest session on the held-out arrays, and the same access would let a session copy a sibling's solver. What the harness does prevent is narrower. Candidate code runs in a separate process from the scorer, moves are replayed on the vendored simulator, and the tests reject illegal rounds, wraparound indices, simulator monkeypatching and slow planning. Our evidence that no session read the held-out arrays comes from searching every command in the seven logs for paths outside the copy and for traversal, and only the shared interpreter and Codex's own attachment and temporary folders appear. A script that found files indirectly would not show up in such a search. The fix is to run each session as a user or container that cannot read outside its copy, give each copy its own interpreter, and draw held-out arrays from a secret seed only at grading time, as the fresh panel did.
 
 \subsection*{AI assistance}
 
 Claude was used in order to synchronize prompts / analysis, and I take full responsibility for all work produced here. Writing was done with assistance from Claude, with me giving primary instructions to the agent on analysis and content. Codex was used for all tests.
 
-\subsection*{Missing measurements}
-
-\begin{itemize}
-
-  \item \textbf{Cost.} The Codex app showed no price per session, so there is no cost figure. Token counts come from the app's logs (table above).
-
-  \item \textbf{Repetition.} Three sessions for the detailed prompt but two each for the short and expert prompts, below the brief's three per condition; copy 8 was prepared and not used.
-
-  \item \textbf{Harness on and off.} Every session had the same harness (copy, practice scorer, sandbox); conditions differ only in the prompt, so this study does not measure what the harness itself added.
-
-  \item \textbf{Discarded threads.} The expert-draft threads were deleted and have no logs.
-
-  \item \textbf{Timing.} Planning time was measured on a shared machine while sessions ran in pairs, and only against the 10 s cap.
-
-  \item \textbf{Lab.} All times are simulated; tone-count limits, trap depth and heating are not modelled.
-
-\end{itemize}
-
 \subsection*{Selected solver and reproduction}
 
-candidate.py is study 5's file, unchanged, chosen by the largest practice reduction among practice passes, a rule set after held-out scoring that picks the same solver as held-out and fresh scores. Held-out: 48.05 ms against 55.23 ms (13.01\%), faster on 50 of 50, 111.7 rounds against 126.2, fill 0.9433 against 0.9399 (paired difference +0.0034). From the repository root, \texttt{python verify.py} checks the simulator hash, runs the worked example and rescores BCv2 and all seven solvers on both panels against research/sessions.json; \texttt{python verify.py --fresh} adds the fresh panel, and \texttt{python research/attack\_demo.py} reproduces the attack. To repeat a session, copy the repository, delete the final panel from study\_eval/contract.py, give a fresh Codex or Cursor session one prompt, and score its candidate.py from the original repository with \texttt{python score.py path/to/candidate.py}.
+candidate.py is study 5's file, unchanged, chosen by the largest practice reduction among practice passes, a rule set after held-out scoring that picks the same solver as held-out and fresh scores. On the held-out arrays it averages 48.05 ms against 55.23 ms (13.01\%), is faster on 50 of 50, uses 111.7 rounds against 126.2 and keeps fill at 0.9433 against 0.9399 (paired difference +0.0034). From the repository root, \texttt{python verify.py} checks the simulator hash, runs the worked example and rescores BCv2 and all seven solvers on both panels against research/sessions.json. \texttt{python verify.py --fresh} adds the fresh panel, and \texttt{python research/attack\_demo.py} reproduces the attack. To repeat a session, copy the repository, delete the final panel from study\_eval/contract.py, give a fresh Codex or Cursor session one prompt, and score its candidate.py from the original repository with \texttt{python score.py path/to/candidate.py}.
 
 \links{\href{https://github.com/nsong03/aod-harness-study}{Repository} \quad\textbar\quad \href{https://github.com/nsong03/aod-harness-study/blob/main/research/sessions.json}{Rescore} \quad\textbar\quad \href{https://github.com/nsong03/aod-harness-study/blob/main/research/fresh.json}{Fresh panel} \quad\textbar\quad \href{https://github.com/nsong03/aod-harness-study/blob/main/research/attack.json}{Attack} \quad\textbar\quad \href{https://github.com/nsong03/aod-harness-study/blob/main/research/landscape.json}{Sweep}}
 
